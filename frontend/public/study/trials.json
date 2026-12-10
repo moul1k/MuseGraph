@@ -1,0 +1,101 @@
+{
+  "study": "mutopia-melody-v1",
+  "trials": [
+    {
+      "id": "t01",
+      "reference": "5ff7defcbd555a6b",
+      "candidates": [
+        "56eb6f94b86e20f3",
+        "ba0455d5af943568"
+      ]
+    },
+    {
+      "id": "t02",
+      "reference": "78b65d6b2671767e",
+      "candidates": [
+        "30e2cedc645d5720",
+        "6ede4c193290375f"
+      ]
+    },
+    {
+      "id": "t03",
+      "reference": "9d7cdcfaf5020b12",
+      "candidates": [
+        "87a57f37ca77f3df",
+        "d061d1f878c07f33"
+      ]
+    },
+    {
+      "id": "t04",
+      "reference": "060e957b3903eccb",
+      "candidates": [
+        "045c55bf9ca3d9c7",
+        "1935fa0204f3acf5"
+      ]
+    },
+    {
+      "id": "t05",
+      "reference": "248f16e418d4cfa5",
+      "candidates": [
+        "01b1a92260fb06ae",
+        "7ff1b9842d745b4d"
+      ]
+    },
+    {
+      "id": "t06",
+      "reference": "179665d874cae686",
+      "candidates": [
+        "4326fc8bcd0707ca",
+        "55dc661e23114fc6"
+      ]
+    },
+    {
+      "id": "t07",
+      "reference": "70d9ce14c5c342b5",
+      "candidates": [
+        "62f7c83d98fdba46",
+        "7c67dd0d51710473"
+      ]
+    },
+    {
+      "id": "t08",
+      "reference": "b0ecdbb72a7ed2a9",
+      "candidates": [
+        "564cc10dbc01cfd0",
+        "96bd0e7d05b8a9a2"
+      ]
+    },
+    {
+      "id": "t09",
+      "reference": "323b6f39a2c141ac",
+      "candidates": [
+        "6213690382c83f66",
+        "e54b1ab96fab5c32"
+      ]
+    },
+    {
+      "id": "t10",
+      "reference": "ae28eaf174a3634e",
+      "candidates": [
+        "5565bb2ef28d28b8",
+        "9ee49274f75711ed"
+      ]
+    },
+    {
+      "id": "t11",
+      "reference": "1de35249338d82fc",
+      "candidates": [
+        "19bd4f3ae0f7809c",
+        "6eda6adbcebc2580"
+      ]
+    },
+    {
+      "id": "t12",
+      "reference": "f90b92af0f73ec5a",
+      "candidates": [
+        "8ee1a23ed0e0dda8",
+        "d990e1cc04b0aa53"
+      ]
+    }
+  ]
+}

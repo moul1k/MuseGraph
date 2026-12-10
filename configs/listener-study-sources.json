@@ -1,0 +1,578 @@
+[
+  {
+    "id": "356",
+    "title": "Piano Sonata in C Minor - KV. 457 (1st Movement)",
+    "artist": "W. A. Mozart (1756–1791)",
+    "opus": "KV 457",
+    "midi": "https://www.mutopiaproject.org/ftp/MozartWA/KV457/sonata1/sonata1.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=356",
+    "sha256": "2361be7e5ad570164438b972f81a818ae80f5d3d0422ca5fe9f82682ab9b896e"
+  },
+  {
+    "id": "354",
+    "title": "Kinderscenen - Von fremden Ländern und Menschen",
+    "artist": "R. Schumann (1810–1856)",
+    "opus": "O 15 N 1",
+    "midi": "https://www.mutopiaproject.org/ftp/SchumannR/O15/SchumannOp15No01/SchumannOp15No01.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=354",
+    "sha256": "e58e708afe8b31c634a0e9f3354a4ed94670e929d82926f7ff49dea3ebe146c2"
+  },
+  {
+    "id": "425",
+    "title": "Fugue in G Minor KV 154/385k",
+    "artist": "W. A. Mozart (1756–1791)",
+    "opus": "KV 154/385k",
+    "midi": "https://www.mutopiaproject.org/ftp/MozartWA/KV154/k154/k154.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=425",
+    "sha256": "a03fd1e4c63dce0021111d04128dfb511ce20552dcd9e63036ce0859b90968df"
+  },
+  {
+    "id": "913",
+    "title": "Sonata No. 19 (2nd Movement: Rondo-Allegro)",
+    "artist": "L. V. Beethoven (1770–1827)",
+    "opus": "Op. 49, No. 1",
+    "midi": "https://www.mutopiaproject.org/ftp/BeethovenLv/O49/LVB_Sonate_49no1_2/LVB_Sonate_49no1_2.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=913",
+    "sha256": "d1ed7e7264cadc84cd32c25eb3cc12063b51f5b2e3ddbf8da35b86dce216082f"
+  },
+  {
+    "id": "288",
+    "title": "Sonata No. 23 “Appassionata” (2nd Movement: Andante con moto)",
+    "artist": "L. V. Beethoven (1770–1827)",
+    "opus": "Op. 57",
+    "midi": "https://www.mutopiaproject.org/ftp/BeethovenLv/O57/LVB_Sonate_57_2/LVB_Sonate_57_2.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=288",
+    "sha256": "2e96269c006b85a0986c7156cb70bf967a96e9a52d55ad47958d0e6b3c96243f"
+  },
+  {
+    "id": "781",
+    "title": "Wedding-day at Troldhaugen",
+    "artist": "E. Grieg (1843–1907)",
+    "opus": "O 65",
+    "midi": "https://www.mutopiaproject.org/ftp/GriegE/O65/troldhaugen/troldhaugen.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=781",
+    "sha256": "668205876de4597aa3647f0f85bf40f056205512dcb265ca3f549f408e952225"
+  },
+  {
+    "id": "357",
+    "title": "Piano Sonata in C Minor - KV. 457 (2nd Movement)",
+    "artist": "W. A. Mozart (1756–1791)",
+    "opus": "KV 457",
+    "midi": "https://www.mutopiaproject.org/ftp/MozartWA/KV457/sonata2/sonata2.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=357",
+    "sha256": "5e9d640ea30f33fadba2fd988f76173639139e6547a19c5864317ac48691e407"
+  },
+  {
+    "id": "1013",
+    "title": "Polonaise in F major",
+    "artist": "J. S. Bach (1685–1750)",
+    "opus": "BWV Anh. 117a",
+    "midi": "https://www.mutopiaproject.org/ftp/BachJS/BWV117a/BWV-117a/BWV-117a.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1013",
+    "sha256": "46ea4fbc4812fb97ca05294a80704fa242e2cdd707804ea545d94a6b4e457b36"
+  },
+  {
+    "id": "1211",
+    "title": "Sonata No. 1 (1st Movement: Allegro)",
+    "artist": "L. V. Beethoven (1770–1827)",
+    "opus": "Op. 2, No. 1",
+    "midi": "https://www.mutopiaproject.org/ftp/BeethovenLv/O2/LVB_Sonate_02no1_1/LVB_Sonate_02no1_1.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1211",
+    "sha256": "db70c788926524fb75fec6586903ae07e23166c11ac55e0106d97ba80675f75a"
+  },
+  {
+    "id": "906",
+    "title": "Sonata No. 27 (1st Movement: Mit Lebhaftigkeit)",
+    "artist": "L. V. Beethoven (1770–1827)",
+    "opus": "Op. 90",
+    "midi": "https://www.mutopiaproject.org/ftp/BeethovenLv/O90/LVB_Sonate_90_1/LVB_Sonate_90_1.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=906",
+    "sha256": "1cbb47cc075054c97408c2e119cb6070273fe1e0c778e2abd29aecf98f79eb1e"
+  },
+  {
+    "id": "299",
+    "title": "Sonata No. 8 “Pathétique” (1st Movement: Grave, Allegro molto e con brio)",
+    "artist": "L. V. Beethoven (1770–1827)",
+    "opus": "Op. 13",
+    "midi": "https://www.mutopiaproject.org/ftp/BeethovenLv/O13/pathetique-1/pathetique-1.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=299",
+    "sha256": "cfe2b012227077a304a0ed282a98dceaca6a73bd0fb4d3f2249ac4bacbe30121"
+  },
+  {
+    "id": "246",
+    "title": "Ases Tod",
+    "artist": "E. Grieg (1843–1907)",
+    "opus": "O 46, No. 2",
+    "midi": "https://www.mutopiaproject.org/ftp/GriegE/O46/02-lamortdase/02-lamortdase.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=246",
+    "sha256": "eb0b5f5b76894fe4140f4ab98616472db87e9501827bc92fec144c6253e8375f"
+  },
+  {
+    "id": "776",
+    "title": "Sonata No. 20 (1st Movement: Allegro, ma non troppo)",
+    "artist": "L. V. Beethoven (1770–1827)",
+    "opus": "Op. 49, No. 2",
+    "midi": "https://www.mutopiaproject.org/ftp/BeethovenLv/O49/LVB_Sonate_49no2_1/LVB_Sonate_49no2_1.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=776",
+    "sha256": "02cd2ff58d6a98c15a6fa825bca2c5538294215ce3fe5815efe42fc864aa0670"
+  },
+  {
+    "id": "615",
+    "title": "Sonate Opus KV 331 - Variation 1",
+    "artist": "W. A. Mozart (1756–1791)",
+    "opus": "KV 331",
+    "midi": "https://www.mutopiaproject.org/ftp/MozartWA/KV331/KV331_1_2_var1/KV331_1_2_var1.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=615",
+    "sha256": "aad71ccf4760824bdaa7bfa3f0bfb3a58599e984185bc8f42141a3f4aa9c4a42"
+  },
+  {
+    "id": "993",
+    "title": "Sonata No. 6 (2nd Movement: Allegretto)",
+    "artist": "L. V. Beethoven (1770–1827)",
+    "opus": "Op. 10, No. 2",
+    "midi": "https://www.mutopiaproject.org/ftp/BeethovenLv/O10/lvb_sonate_10no2_2/lvb_sonate_10no2_2.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=993",
+    "sha256": "b70d9b70b901c2272b4c3a941853dbe1df36f63189ce14893f678ccb8dd855b7"
+  },
+  {
+    "id": "1510",
+    "title": "Sonata No. 17 (2nd Movement: Adagio)",
+    "artist": "L. V. Beethoven (1770–1827)",
+    "opus": "Op. 31, No. 2",
+    "midi": "https://www.mutopiaproject.org/ftp/BeethovenLv/O31/LVB_Sonate_31no2_2/LVB_Sonate_31no2_2.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1510",
+    "sha256": "982ac76bc29e25a5db2b605dbf4e859bc5a69d09b012ac6f3491748ce7e216bf"
+  },
+  {
+    "id": "955",
+    "title": "Sonata No. 25 (1st Movement: Presto alla tedesca)",
+    "artist": "L. V. Beethoven (1770–1827)",
+    "opus": "Op. 79",
+    "midi": "https://www.mutopiaproject.org/ftp/BeethovenLv/O79/LVB_Sonate_79_1/LVB_Sonate_79_1.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=955",
+    "sha256": "59e09a0eaa1c049b871f4cec47ea945dacc3d0a038217abfc36fa02e9ac693df"
+  },
+  {
+    "id": "957",
+    "title": "Sonata No. 25 (3rd Movement: Vivace)",
+    "artist": "L. V. Beethoven (1770–1827)",
+    "opus": "Op. 79",
+    "midi": "https://www.mutopiaproject.org/ftp/BeethovenLv/O79/LVB_Sonate_79_3/LVB_Sonate_79_3.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=957",
+    "sha256": "c6b7daa1f65cdf62b1a78eb60c2c0484a4ddc22a3216553b70cffc8ab2aac5fb"
+  },
+  {
+    "id": "1006",
+    "title": "Chorale setting \"Gib dich zufrieden und sei stille\" in F major",
+    "artist": "J. S. Bach (1685–1750)",
+    "opus": "BWV 510",
+    "midi": "https://www.mutopiaproject.org/ftp/BachJS/BWV510/BWV-510/BWV-510.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1006",
+    "sha256": "e93083ac39271b0be37c7ee4c4885e7a9beb728a005e581d1a64139e157be500"
+  },
+  {
+    "id": "2106",
+    "title": "Ermuntre dich, mein schwacher Geist",
+    "artist": "J. S. Bach (1685–1750)",
+    "opus": "Schmellis Gesangbuch, No. 16",
+    "midi": "https://www.mutopiaproject.org/ftp/BachJS/BWV454/bwv_454/bwv_454.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2106",
+    "sha256": "aa1eb3d5952403b37b5c5f2f441b040b73cbff0c3cd1069d1fb3ec88c4b81107"
+  },
+  {
+    "id": "620",
+    "title": "Sonate Opus KV 331 - Variation 6",
+    "artist": "W. A. Mozart (1756–1791)",
+    "opus": "KV 331",
+    "midi": "https://www.mutopiaproject.org/ftp/MozartWA/KV331/KV331_1_7_var6/KV331_1_7_var6.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=620",
+    "sha256": "09fa40ff4b70bbc742807f05fef993f4c15f910660c4d950bccebae2201fff17"
+  },
+  {
+    "id": "358",
+    "title": "Piano Sonata in C Minor - KV. 457 (3rd Movement)",
+    "artist": "W. A. Mozart (1756–1791)",
+    "opus": "KV 457",
+    "midi": "https://www.mutopiaproject.org/ftp/MozartWA/KV457/sonata3/sonata3.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=358",
+    "sha256": "8854cb50a05e37043c3c7256c0b196f29cd8d3b3ac78a8ed636e749aa1f8e1bb"
+  },
+  {
+    "id": "372",
+    "title": "Kinderscenen - Glückes genug",
+    "artist": "R. Schumann (1810–1856)",
+    "opus": "Op. 15, No. 5",
+    "midi": "https://www.mutopiaproject.org/ftp/SchumannR/O15/SchumannOp15No05/SchumannOp15No05.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=372",
+    "sha256": "e2759b2fad61078694c74250fdb4032aa9d6ab624c3c0b0d53d2a1172119b1df"
+  },
+  {
+    "id": "616",
+    "title": "Sonate Opus KV 331 - Variation 2",
+    "artist": "W. A. Mozart (1756–1791)",
+    "opus": "KV 331",
+    "midi": "https://www.mutopiaproject.org/ftp/MozartWA/KV331/KV331_1_3_var2/KV331_1_3_var2.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=616",
+    "sha256": "bf7ffc2309bac344c7d4c7f7df381208e4e86a5b83eddf3e77d0fddb71d2b44f"
+  },
+  {
+    "id": "1009",
+    "title": "Chorale setting \"Gib dich zufrieden und sei stille\" in D minor",
+    "artist": "J. S. Bach (1685–1750)",
+    "opus": "BWV 511",
+    "midi": "https://www.mutopiaproject.org/ftp/BachJS/BWV511/BWV-511/BWV-511.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1009",
+    "sha256": "a7513a1e8d877766e56be2466019c29d14e3283acc5b899c5b3b48e756a93d7c"
+  },
+  {
+    "id": "1622",
+    "title": "Aria “Warum betrübst du dich”",
+    "artist": "J. S. Bach (1685–1750)",
+    "opus": "BWV 516",
+    "midi": "https://www.mutopiaproject.org/ftp/BachJS/BWV516/BWV-516/BWV-516.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1622",
+    "sha256": "ca9a940503121e0037877a3f91be9a83fa6cbfdfb59005fdef40f5264ae4f6b0"
+  },
+  {
+    "id": "1509",
+    "title": "Sonata No. 17 (1st Movement: Largo - Allegro)",
+    "artist": "L. V. Beethoven (1770–1827)",
+    "opus": "Op. 31, No. 2",
+    "midi": "https://www.mutopiaproject.org/ftp/BeethovenLv/O31/LVB_Sonate_31no2_1/LVB_Sonate_31no2_1.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1509",
+    "sha256": "9b307607864c5b8d43f053b000721b4e57a047a045d9f149c70d3c2eab382f16"
+  },
+  {
+    "id": "314",
+    "title": "Romanzen",
+    "artist": "R. Schumann (1810–1856)",
+    "opus": "Op. 28, No. 2",
+    "midi": "https://www.mutopiaproject.org/ftp/SchumannR/O28/romanze-op28-2/romanze-op28-2.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=314",
+    "sha256": "d71c6e3da066a9d5a947769f15ce156477396f34d7cac6e27989256dbfa7afb3"
+  },
+  {
+    "id": "241",
+    "title": "Sonata in C major (fragment)",
+    "artist": "W. A. Mozart (1756–1791)",
+    "opus": "K6 deest",
+    "midi": "https://www.mutopiaproject.org/ftp/MozartWA/K6deest/k6deest/k6deest.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=241",
+    "sha256": "542717fb2462828bacb989bac06defdc2cc4684b143fd847798db4c2b3722d89"
+  },
+  {
+    "id": "613",
+    "title": "Sonate Opus KV 331 - Menuetto",
+    "artist": "W. A. Mozart (1756–1791)",
+    "opus": "KV 331",
+    "midi": "https://www.mutopiaproject.org/ftp/MozartWA/KV331/KV331_2_1_menuetto/KV331_2_1_menuetto.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=613",
+    "sha256": "3ba1912acb167ad527e964ecfaee4acb448baf74589ef6b8b338e8cdb0f5a6c8"
+  },
+  {
+    "id": "446",
+    "title": "Marche funebre KV 453a",
+    "artist": "W. A. Mozart (1756–1791)",
+    "opus": "KV 453a",
+    "midi": "https://www.mutopiaproject.org/ftp/MozartWA/KV453a/k453a/k453a.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=446",
+    "sha256": "b671f1773541dc14ee6cfe822aacc4363caffe7f81016cef7b4037f2b305ba44"
+  },
+  {
+    "id": "239",
+    "title": "Gigue in G Major",
+    "artist": "W. A. Mozart (1756–1791)",
+    "opus": "KV 574",
+    "midi": "https://www.mutopiaproject.org/ftp/MozartWA/KV574/k574/k574.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=239",
+    "sha256": "bbd4b3a0381ff099cd9e5c26a55e68c0819d4f08d37c79d17314f2f1c1f041c6"
+  },
+  {
+    "id": "1010",
+    "title": "Chorale setting \"Gib dich zufrieden und sei stille\" in E minor",
+    "artist": "J. S. Bach (1685–1750)",
+    "opus": "BWV 512",
+    "midi": "https://www.mutopiaproject.org/ftp/BachJS/BWV512/BWV-512/BWV-512.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1010",
+    "sha256": "5bca43e0037df5104a2f7b9498c8ff3bb694082febfd24c52d99913b5afbf762"
+  },
+  {
+    "id": "1277",
+    "title": "Sonata No. 1 (4th Movement: Prestissimo)",
+    "artist": "L. V. Beethoven (1770–1827)",
+    "opus": "Op. 2, No. 1",
+    "midi": "https://www.mutopiaproject.org/ftp/BeethovenLv/O2/LVB_Sonate_02no1_4/LVB_Sonate_02no1_4.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1277",
+    "sha256": "0657fbc873711d6a22761be2fc19df3fe338f61cbd37806a4314017badb5bf07"
+  },
+  {
+    "id": "424",
+    "title": "Fugue in E-flat Major KV 153/375f",
+    "artist": "W. A. Mozart (1756–1791)",
+    "opus": "KV 153/375f",
+    "midi": "https://www.mutopiaproject.org/ftp/MozartWA/KV153/k153/k153.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=424",
+    "sha256": "11ac88d38c2977212cd7dc29efec85f29c575aa1b736a9122aae27fc513f8d7d"
+  },
+  {
+    "id": "617",
+    "title": "Sonate Opus KV 331 - Variation 3",
+    "artist": "W. A. Mozart (1756–1791)",
+    "opus": "KV 331",
+    "midi": "https://www.mutopiaproject.org/ftp/MozartWA/KV331/KV331_1_4_var3/KV331_1_4_var3.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=617",
+    "sha256": "e0508deea94473736c415682d955b75cc4c14549b56004e8b6bb8b483ca9dee5"
+  },
+  {
+    "id": "619",
+    "title": "Sonate Opus KV 331 - Variation 5",
+    "artist": "W. A. Mozart (1756–1791)",
+    "opus": "KV 331",
+    "midi": "https://www.mutopiaproject.org/ftp/MozartWA/KV331/KV331_1_6_var5/KV331_1_6_var5.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=619",
+    "sha256": "8fd0e380891de8e47613db901828f659bfbb7edd589ed38fa393f062f0032a41"
+  },
+  {
+    "id": "779",
+    "title": "Sonata No. 5 (3rd Movement: Prestissimo)",
+    "artist": "L. V. Beethoven (1770–1827)",
+    "opus": "Op. 10, No. 1",
+    "midi": "https://www.mutopiaproject.org/ftp/BeethovenLv/O10/LVB_Sonate_10no1_3/LVB_Sonate_10no1_3.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=779",
+    "sha256": "aeb55b48e5f61de1faeabd07981a67c54c15b9f257de5b20ef202578860edd91"
+  },
+  {
+    "id": "994",
+    "title": "Sonata No. 6 (3rd Movement: Presto)",
+    "artist": "L. V. Beethoven (1770–1827)",
+    "opus": "Op. 10, No. 2",
+    "midi": "https://www.mutopiaproject.org/ftp/BeethovenLv/O10/lvb_sonate_10no2_3/lvb_sonate_10no2_3.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=994",
+    "sha256": "72ebb89ede5671dfd6700d27fd565ec7954d82e973144524acf3403b9aaa6dff"
+  },
+  {
+    "id": "1379",
+    "title": "Piano Sonata in C Major - KV 309 (1st Part)",
+    "artist": "W. A. Mozart (1756–1791)",
+    "opus": "KV 309",
+    "midi": "https://www.mutopiaproject.org/ftp/MozartWA/KV309/KV309_1/KV309_1.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1379",
+    "sha256": "52ef514bf46fd437319327ac8abe7ea56001a3e7e411a592cfd412ea6950f33c"
+  },
+  {
+    "id": "912",
+    "title": "Sonata No. 19 (1st Movement: Andante)",
+    "artist": "L. V. Beethoven (1770–1827)",
+    "opus": "Op. 49, No. 1",
+    "midi": "https://www.mutopiaproject.org/ftp/BeethovenLv/O49/LVB_Sonate_49no1_1/LVB_Sonate_49no1_1.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=912",
+    "sha256": "ba6c0d49597a2d3d7f883448b9a8debce65db19f5e36922286c011bed22783ea"
+  },
+  {
+    "id": "778",
+    "title": "Sonata No. 5 (1st Movement: Allegro molto e con brio)",
+    "artist": "L. V. Beethoven (1770–1827)",
+    "opus": "Op. 10, No. 1",
+    "midi": "https://www.mutopiaproject.org/ftp/BeethovenLv/O10/LVB_Sonate_10no1_1/LVB_Sonate_10no1_1.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=778",
+    "sha256": "cabc8de6a267d8dc16bd9baed7d924c58c637b0147196a3d252a925fc6e5dcf9"
+  },
+  {
+    "id": "108",
+    "title": "Sonate Opus KV 331 - Rondo Alla Turca",
+    "artist": "W. A. Mozart (1756–1791)",
+    "opus": "KV 331",
+    "midi": "https://www.mutopiaproject.org/ftp/MozartWA/KV331/KV331_3_RondoAllaTurca/KV331_3_RondoAllaTurca.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=108",
+    "sha256": "c14299cbdd34c8b2081da84dc06519ef8a52a0d589ee53c758d28b8e3d727d1c"
+  },
+  {
+    "id": "1137",
+    "title": "Sonata No. 24 (1st Movement: Adagio cantabile)",
+    "artist": "L. V. Beethoven (1770–1827)",
+    "opus": "Op. 78",
+    "midi": "https://www.mutopiaproject.org/ftp/BeethovenLv/O78/LVB_Sonate_78_1/LVB_Sonate_78_1.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1137",
+    "sha256": "0aff5d53da937a86a54358706aae8e512f381ba64d0718d5743216d073d399e0"
+  },
+  {
+    "id": "2014",
+    "title": "Troldtog (March of the Dwarfs)",
+    "artist": "E. Grieg (1843–1907)",
+    "opus": "Op. 54, No. 3",
+    "midi": "https://www.mutopiaproject.org/ftp/GriegE/O54/Troldtog/Troldtog.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2014",
+    "sha256": "9d73618b3ab01976b9138c57ce7e41db3256b0eaad8b9741c909d322c6fb369e"
+  },
+  {
+    "id": "1888",
+    "title": "In the Hall of the Mountain King",
+    "artist": "E. Grieg (1843–1907)",
+    "opus": "Op. 46, No. 4",
+    "midi": "https://www.mutopiaproject.org/ftp/GriegE/O46/Dans_l_antre_du_roi_de_la_montagne/Dans_l_antre_du_roi_de_la_montagne.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1888",
+    "sha256": "0c256a809b5af1faef81b6aad6106088a71d76b12435d5f0775d4ceee60c917e"
+  },
+  {
+    "id": "295",
+    "title": "Sonata No. 8 “Pathétique” (2nd Movement: Adagio cantabile)",
+    "artist": "L. V. Beethoven (1770–1827)",
+    "opus": "Op. 13",
+    "midi": "https://www.mutopiaproject.org/ftp/BeethovenLv/O13/pathetique-2/pathetique-2.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=295",
+    "sha256": "92c685ca98001473bcc21fa98110cc125ab489c1bf49be185e062d204a268492"
+  },
+  {
+    "id": "296",
+    "title": "Sonata No. 8 “Pathétique” (3rd Movement: Rondo)",
+    "artist": "L. V. Beethoven (1770–1827)",
+    "opus": "Op. 13",
+    "midi": "https://www.mutopiaproject.org/ftp/BeethovenLv/O13/pathetique-3/pathetique-3.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=296",
+    "sha256": "e0e27f158b9eac0747569f0e4096c96c54a5eba425c567b368523afef2190797"
+  },
+  {
+    "id": "934",
+    "title": "Six Variations",
+    "artist": "L. V. Beethoven (1770–1827)",
+    "opus": "Op. 76",
+    "midi": "https://www.mutopiaproject.org/ftp/BeethovenLv/O76/Six_Variations_Opus76/Six_Variations_Opus76.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=934",
+    "sha256": "f3b74255597d047270222f5bdc9ad46a6c2709a1af3bd7f81313669a83d3ab71"
+  },
+  {
+    "id": "939",
+    "title": "Prelude Op. WoO 55",
+    "artist": "L. V. Beethoven (1770–1827)",
+    "opus": "WoO 55",
+    "midi": "https://www.mutopiaproject.org/ftp/BeethovenLv/WoO55/prelude_WoO55/prelude_WoO55.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=939",
+    "sha256": "8e12366d3faaf102e15fe5b269645650c73bdcacf3cee8fa07ca0a94729473c8"
+  },
+  {
+    "id": "909",
+    "title": "Sonata No. 27 (2nd Movement: Nicht zu geschwind)",
+    "artist": "L. V. Beethoven (1770–1827)",
+    "opus": "Op. 90",
+    "midi": "https://www.mutopiaproject.org/ftp/BeethovenLv/O90/LVB_Sonate_90_2/LVB_Sonate_90_2.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=909",
+    "sha256": "399ff2db1e72a7d2e10c6b4157c8ff34f4f5adbac6fef992f0f695ae248c7634"
+  },
+  {
+    "id": "504",
+    "title": "Kinderscenen - Traümerei",
+    "artist": "R. Schumann (1810–1856)",
+    "opus": "O 15 N 7",
+    "midi": "https://www.mutopiaproject.org/ftp/SchumannR/O15/SchumannOp15No07/SchumannOp15No07.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=504",
+    "sha256": "6e0045d5783ff28dedcf05813074fe407ca3846e5e2a7246f2793ac5614e4851"
+  },
+  {
+    "id": "2034",
+    "title": "Fantasy in D minor",
+    "artist": "W. A. Mozart (1756–1791)",
+    "opus": "KV 397",
+    "midi": "https://www.mutopiaproject.org/ftp/MozartWA/KV397/Fantasia/Fantasia.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2034",
+    "sha256": "22a84b967a00f9d7cf6bec68f6d4e9c0578c1275ad0eb7fc8e30979d375e58cb"
+  },
+  {
+    "id": "992",
+    "title": "Sonata No. 6 (1st Movement: Allegro)",
+    "artist": "L. V. Beethoven (1770–1827)",
+    "opus": "Op. 10, No. 2",
+    "midi": "https://www.mutopiaproject.org/ftp/BeethovenLv/O10/lvb_sonate_10no2_1/lvb_sonate_10no2_1.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=992",
+    "sha256": "7d89d43a5eba9773ab49287874806084622830f7588598bf42641ad557b6d276"
+  },
+  {
+    "id": "447",
+    "title": "Fugue fragment Anh. 41 (375g)",
+    "artist": "W. A. Mozart (1756–1791)",
+    "opus": "Anh. 41 (375g)",
+    "midi": "https://www.mutopiaproject.org/ftp/MozartWA/Anh41/k375g/k375g.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=447",
+    "sha256": "55167307adf4b30490c9bb2fcce44ff17503187120a61111dedb8b70a03cd397"
+  },
+  {
+    "id": "1276",
+    "title": "Sonata No. 1 (3rd Movement: Allegretto)",
+    "artist": "L. V. Beethoven (1770–1827)",
+    "opus": "Op. 2, No. 1",
+    "midi": "https://www.mutopiaproject.org/ftp/BeethovenLv/O2/LVB_Sonate_02no1_3/LVB_Sonate_02no1_3.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1276",
+    "sha256": "ecb927974554efdf3e5ae4446ca5145c65f8c0a9f123cfeb2ffe9bbabf43c140"
+  },
+  {
+    "id": "497",
+    "title": "Symphony no. 5, Piano reduction",
+    "artist": "L. V. Beethoven (1770–1827)",
+    "opus": "Op. 67",
+    "midi": "https://www.mutopiaproject.org/ftp/BeethovenLv/O67/beethoven_fifth_op67/beethoven_fifth_op67.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=497",
+    "sha256": "c7d7c0b8c9facf54cedd77a98dc90fd59899f4c61f8cd9ad92c9e2ad8b56ead9"
+  },
+  {
+    "id": "1628",
+    "title": "Lualåt (The Mountaineer's Song)",
+    "artist": "E. Grieg (1843–1907)",
+    "opus": "Op. 73, No. 7",
+    "midi": "https://www.mutopiaproject.org/ftp/GriegE/O73/7-MountaineersSong/7-MountaineersSong.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1628",
+    "sha256": "d888ea9380bc941e8b7684bbb6b18d2f74781fe3cfd559bf3aad250284dcc40c"
+  },
+  {
+    "id": "777",
+    "title": "Sonata No. 20 (2nd Movement: Tempo di Menuetto)",
+    "artist": "L. V. Beethoven (1770–1827)",
+    "opus": "Op. 49, No. 2",
+    "midi": "https://www.mutopiaproject.org/ftp/BeethovenLv/O49/LVB_Sonate_49no2_2/LVB_Sonate_49no2_2.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=777",
+    "sha256": "bbc781ca46ebd2e22e4fc9976a5fd5647c1da43dc7d545525c4b87d0244e251f"
+  },
+  {
+    "id": "618",
+    "title": "Sonate Opus KV 331 - Variation 4",
+    "artist": "W. A. Mozart (1756–1791)",
+    "opus": "KV 331",
+    "midi": "https://www.mutopiaproject.org/ftp/MozartWA/KV331/KV331_1_5_var4/KV331_1_5_var4.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=618",
+    "sha256": "15302b5c84575d75b51cf88aca037557bd4ba011b43ad497b34475ee6cc10617"
+  },
+  {
+    "id": "1022",
+    "title": "Sonata No. 32 (1st Movement)",
+    "artist": "L. V. Beethoven (1770–1827)",
+    "opus": "Op. 111",
+    "midi": "https://www.mutopiaproject.org/ftp/BeethovenLv/O111/lvb_sonate_111_1/lvb_sonate_111_1.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1022",
+    "sha256": "f3fad393cbb0ff5221abf2634fdc0f8e97c2bcdb3bd33713ee8556779ca55a17"
+  },
+  {
+    "id": "498",
+    "title": "Rondo A Capriccio",
+    "artist": "L. V. Beethoven (1770–1827)",
+    "opus": "Op. 129",
+    "midi": "https://www.mutopiaproject.org/ftp/BeethovenLv/O129/beethoven_rondo_op129/beethoven_rondo_op129.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=498",
+    "sha256": "1f628f2abf5b0c193dc808dd75000873ac12bc91b9dc8df12275a75c90f905c4"
+  },
+  {
+    "id": "1161",
+    "title": "Sonata No. 24 (2nd Movement: Allegro vivace)",
+    "artist": "L. V. Beethoven (1770–1827)",
+    "opus": "Op. 78",
+    "midi": "https://www.mutopiaproject.org/ftp/BeethovenLv/O78/LVB_Sonate_78_2/LVB_Sonate_78_2.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1161",
+    "sha256": "28123ebdf880d747f21ed41cfd8f679f8e8bcee89a7f08e0e519972d1226e4c9"
+  },
+  {
+    "id": "2009",
+    "title": "Gott, wie gross ist deine Güte",
+    "artist": "J. S. Bach (1685–1750)",
+    "opus": "Schmellis Gesangbuch, No. 26",
+    "midi": "https://www.mutopiaproject.org/ftp/BachJS/BWV462/bwv_462/bwv_462.mid",
+    "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2009",
+    "sha256": "5c12f0a6f778a12dc06d7a37556eb8dea563f95a0d941a18163c4b41d088049b"
+  }
+]

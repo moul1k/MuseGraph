@@ -11,9 +11,24 @@ from musegraph.agents.planner import ChatPlanner
 from musegraph.config import Settings
 from musegraph.evaluation.cross_song import CrossSongManifest, evaluate_cross_song
 from musegraph.evaluation.discovery_replay import Scenario, evaluate_discovery
+from musegraph.evaluation.listener_study import StudyKey, analyze_ballots, load_ballots
 from musegraph.evaluation.passage_benchmark import BenchmarkManifest, evaluate_passages
 
 app = typer.Typer(help="Run reproducible retrieval evaluations.", no_args_is_help=True)
+
+
+@app.command()
+def listeners(
+    key: Annotated[Path, typer.Argument(exists=True, dir_okay=False)],
+    ballots: Annotated[Path, typer.Argument(exists=True, file_okay=False)],
+) -> None:
+    """Unblind exported ballots and report listener-level preference."""
+    try:
+        study = StudyKey.model_validate_json(key.read_bytes())
+        result = analyze_ballots(study, load_ballots(ballots))
+    except ValueError as error:
+        raise typer.BadParameter(str(error)) from error
+    typer.echo(json.dumps(result, indent=2))
 
 
 def report_passage_progress(done: int, total: int) -> None:

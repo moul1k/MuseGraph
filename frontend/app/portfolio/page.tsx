@@ -16,12 +16,20 @@ export default function PortfolioPage() {
         <Link className="font-semibold text-primary hover:underline" href="/">
           MuseGraph
         </Link>
-        <a
-          className="text-muted-foreground hover:text-primary"
-          href="https://github.com/moul1k/MuseGraph/blob/main/docs/portfolio-case-study.md"
+        <nav
+          className="flex flex-wrap gap-4 text-muted-foreground"
+          aria-label="Portfolio links"
         >
-          Case study on GitHub
-        </a>
+          <Link href="/study/" className="hover:text-primary">
+            Listening study
+          </Link>
+          <a
+            className="hover:text-primary"
+            href="https://github.com/moul1k/MuseGraph/blob/main/docs/portfolio-case-study.md"
+          >
+            Case study on GitHub
+          </a>
+        </nav>
       </header>
       <section className="py-9">
         <h1 className="max-w-2xl text-4xl font-semibold tracking-tight sm:text-5xl">
