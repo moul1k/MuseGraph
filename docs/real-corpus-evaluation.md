@@ -30,7 +30,9 @@ uv run musegraph evaluate passages data/processed/pop909-plus-lakh.duckdb data/p
 
 To use the real library in the existing API and frontend, set
 `MUSEGRAPH_CATALOG_PATH=data/processed/pop909-plus-lakh.duckdb` and start
-`uv run musegraph api serve`. The synthetic demo catalog remains available.
+`uv run musegraph api serve`. The [public demo](https://moul1k.github.io/MuseGraph/)
+searches the same tracks with sampled MIDI fingerprints. Its passage scores
+are separate from the exact-alignment results below.
 
 ## Protocol
 

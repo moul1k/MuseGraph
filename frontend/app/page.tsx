@@ -1,15 +1,13 @@
 'use client';
 
-import { useState, type SubmitEvent } from 'react';
+import { useEffect, useState, type SubmitEvent } from 'react';
 import { Activity, AudioLines, Search, Sparkles } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
   beatLabel,
-  demoRanking,
-  demoTracks,
-  demoTurn,
+  catalogTurn,
   facets,
   initialWeights,
   liveRanking,
@@ -20,12 +18,12 @@ import {
   type Track,
   type Weights,
 } from '@/lib/discovery';
+import { loadPublicCatalog, type PublicCatalog } from '@/lib/public-catalog';
 
 const endpoint = (process.env.NEXT_PUBLIC_MUSEGRAPH_API_URL ?? '').replace(
   /\/+$/,
   '',
 );
-const initialSeed = endpoint ? null : demoTracks[0];
 const suggestions = [
   'Same melody',
   'Same melody but different harmony',
@@ -36,34 +34,69 @@ const percent = (value: number) => Math.round(value * 100);
 export default function Home() {
   const [mode, setMode] = useState<'agent' | 'similarity'>('agent');
   const [search, setSearch] = useState('');
-  const [tracks, setTracks] = useState<Track[]>(endpoint ? [] : demoTracks);
-  const [seed, setSeed] = useState<Track | null>(initialSeed);
-  const [catalogCount, setCatalogCount] = useState<number | null>(
-    endpoint ? null : demoTracks.length,
-  );
-  const [reply, setReply] = useState<Reply | null>(
-    initialSeed ? demoTurn('same melody', initialSeed.track_id, null) : null,
-  );
+  const [catalog, setCatalog] = useState<PublicCatalog | null>(null);
+  const [tracks, setTracks] = useState<Track[]>([]);
+  const [seed, setSeed] = useState<Track | null>(null);
+  const [catalogCount, setCatalogCount] = useState<number | null>(null);
+  const [reply, setReply] = useState<Reply | null>(null);
   const [prompt, setPrompt] = useState('');
   const [weights, setWeights] = useState<Weights>(initialWeights);
   const [ranking, setRanking] = useState<Match[]>([]);
   const [ranRanking, setRanRanking] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [catalogError, setCatalogError] = useState('');
+  const [retry, setRetry] = useState(0);
+  const searchTerm = search.trim().toLowerCase();
+  const publicTracks = catalog?.tracks ?? [];
+  const starterTracks = [
+    publicTracks.find(
+      (track) => track.title === 'I Believe' && track.dataset === 'pop909',
+    ),
+    publicTracks.find((track) => track.title === "I'm A Believer"),
+    ...publicTracks.slice(0, 10),
+  ].filter((track): track is NonNullable<typeof track> => !!track);
   const filtered = endpoint
     ? tracks
-    : tracks.filter((track) =>
-        `${track.title} ${track.artist}`
-          .toLowerCase()
-          .includes(search.trim().toLowerCase()),
-      );
+    : searchTerm
+      ? publicTracks
+          .filter((track) =>
+            `${track.title} ${track.artist}`.toLowerCase().includes(searchTerm),
+          )
+          .slice(0, 30)
+      : starterTracks;
   const results = mode === 'agent' ? (reply?.results ?? []) : ranking;
   const activeSeed =
-    tracks.find((track) => track.track_id === reply?.query?.track_id) ?? seed;
+    [
+      ...(endpoint ? tracks : publicTracks),
+      ...results.map((match) => match.track),
+    ].find((track) => track.track_id === reply?.query?.track_id) ?? seed;
+
+  useEffect(() => {
+    if (endpoint) return;
+    let current = true;
+    loadPublicCatalog()
+      .then((loaded) => {
+        if (!current) return;
+        setCatalog(loaded);
+        setSeed(
+          loaded.tracks.find(
+            (track) =>
+              track.title === 'I Believe' && track.dataset === 'pop909',
+          ) ?? loaded.tracks[0],
+        );
+      })
+      .catch((failure: unknown) => {
+        if (current) setCatalogError(errorMessage(failure));
+      });
+    return () => {
+      current = false;
+    };
+  }, [retry]);
 
   function selectTrack(track: Track) {
     setSeed(track);
-    setReply(endpoint ? null : demoTurn('same melody', track.track_id, null));
+    setReply(null);
     setRanking([]);
     setRanRanking(false);
     setError('');
@@ -92,15 +125,20 @@ export default function Home() {
   }
 
   async function runPrompt(message: string) {
-    if (!seed || !message.trim() || busy) return;
+    if (!seed || !message.trim() || busy || (!endpoint && !catalog)) return;
     setBusy(true);
     setError('');
     try {
-      setReply(
-        endpoint
-          ? await liveTurn(endpoint, message, seed.track_id, reply)
-          : demoTurn(message, seed.track_id, reply),
-      );
+      if (endpoint) {
+        setReply(await liveTurn(endpoint, message, seed.track_id, reply));
+      } else if (catalog) {
+        await catalog.preparePassages();
+        setReply(
+          catalogTurn(message, seed.track_id, reply, (intent) =>
+            catalog.retrieve(intent),
+          ),
+        );
+      }
       setPrompt('');
     } catch (failure) {
       setError(errorMessage(failure));
@@ -117,7 +155,7 @@ export default function Home() {
       setRanking(
         endpoint
           ? await liveRanking(endpoint, seed.track_id, weights)
-          : demoRanking(seed.track_id, weights),
+          : ((await catalog?.ranking(seed.track_id, weights)) ?? []),
       );
       setRanRanking(true);
     } catch (failure) {
@@ -167,7 +205,7 @@ export default function Home() {
           <div className="mb-4 flex items-center justify-between gap-2">
             <h2 className="font-semibold">Catalog</h2>
             <span className="text-xs text-primary">
-              {endpoint ? 'Live API' : 'Synthetic demo'}
+              {endpoint ? 'Live API' : 'POP909 · Lakh Clean'}
             </span>
           </div>
           <form onSubmit={searchTracks} className="flex gap-2">
@@ -207,7 +245,7 @@ export default function Home() {
                     {track.title}
                   </span>
                   <span className="block text-xs text-muted-foreground">
-                    {track.artist}
+                    {track.artist} · {sourceLabel(track.dataset)}
                   </span>
                 </button>
               </li>
@@ -217,12 +255,37 @@ export default function Home() {
             <p className="mt-3 text-sm text-muted-foreground">
               {endpoint && !catalogCount
                 ? 'Search for a track to get started.'
-                : 'No matching tracks.'}
+                : catalogError
+                  ? catalogError
+                  : catalog
+                    ? 'No matching tracks.'
+                    : 'Loading tracks…'}
             </p>
           )}
-          {catalogCount !== null && (
+          {catalogError && (
+            <Button
+              variant="outline"
+              className="mt-3"
+              onClick={() => {
+                setCatalogError('');
+                setRetry(retry + 1);
+              }}
+            >
+              Retry
+            </Button>
+          )}
+          {(catalog || catalogCount !== null) && (
             <p className="mt-3 border-t pt-3 text-xs text-muted-foreground">
-              {catalogCount.toLocaleString()} indexed tracks
+              {(catalog?.tracks.length ?? catalogCount)?.toLocaleString()}{' '}
+              indexed tracks
+              {!endpoint && (
+                <a
+                  className="ml-2 underline"
+                  href="https://github.com/moul1k/MuseGraph/blob/main/docs/deployment.md#github-pages"
+                >
+                  Sources
+                </a>
+              )}
             </p>
           )}
         </aside>
@@ -297,7 +360,11 @@ export default function Home() {
                     <Button
                       key={suggestion}
                       variant="outline"
-                      disabled={busy || !seed}
+                      disabled={
+                        busy ||
+                        !seed ||
+                        (suggestion === 'Why result 1?' && !results.length)
+                      }
                       onClick={() => void runPrompt(suggestion)}
                     >
                       {suggestion}
@@ -313,6 +380,12 @@ export default function Home() {
                     </Button>
                   )}
                 </div>
+                {!endpoint && (
+                  <p className="text-xs text-muted-foreground">
+                    Matches the opening phrase against sampled passages using
+                    MIDI fingerprints.
+                  </p>
+                )}
                 {reply && (
                   <div
                     aria-live="polite"
@@ -399,7 +472,8 @@ export default function Home() {
                             {match.track.title}
                           </span>
                           <span className="block text-xs text-muted-foreground">
-                            {match.track.artist}
+                            {match.track.artist} ·{' '}
+                            {sourceLabel(match.track.dataset)}
                           </span>
                         </span>
                         <span className="font-mono font-semibold text-primary">
@@ -461,6 +535,12 @@ function errorMessage(failure: unknown) {
   return failure instanceof Error ? failure.message : 'The request failed.';
 }
 
+function sourceLabel(dataset: string) {
+  if (dataset.startsWith('pop909')) return 'POP909';
+  if (dataset.startsWith('lakh-clean')) return 'Lakh Clean';
+  return dataset;
+}
+
 function Metric({ value, label }: { value: string; label: string }) {
   return (
     <div className="border-t pt-3">
@@ -479,18 +559,28 @@ function Alignment({ match }: { match: Match }) {
         Query beats {beatLabel(evidence.query)} · Match beats{' '}
         {beatLabel(evidence.match)}
       </p>
-      <p>
-        {evidence.matched_intervals}/{evidence.query_intervals} intervals
-        matched
-        {evidence.transposition_semitones !== null &&
-          ` · Pitch shift ${evidence.transposition_semitones} semitones`}
-      </p>
-      <div className="grid gap-2 sm:grid-cols-2">
-        <PitchStrip label="Query pitches" pitches={evidence.query_pitches} />
-        <PitchStrip label="Match pitches" pitches={evidence.match_pitches} />
-      </div>
-      {!!evidence.match_chords.length && (
-        <p>Estimated chords: {evidence.match_chords.join(' · ')}</p>
+      {'matched_intervals' in evidence && (
+        <>
+          <p>
+            {evidence.matched_intervals}/{evidence.query_intervals} intervals
+            matched
+            {evidence.transposition_semitones !== null &&
+              ` · Pitch shift ${evidence.transposition_semitones} semitones`}
+          </p>
+          <div className="grid gap-2 sm:grid-cols-2">
+            <PitchStrip
+              label="Query pitches"
+              pitches={evidence.query_pitches}
+            />
+            <PitchStrip
+              label="Match pitches"
+              pitches={evidence.match_pitches}
+            />
+          </div>
+          {!!evidence.match_chords.length && (
+            <p>Estimated chords: {evidence.match_chords.join(' · ')}</p>
+          )}
+        </>
       )}
     </div>
   );

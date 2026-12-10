@@ -6,11 +6,27 @@ The Pages workflow exports the Next.js app under `/MuseGraph/` and deploys
 the static build on pushes to `main`. In the repository's Pages settings,
 select GitHub Actions as the source.
 
-Without a configured API, the site runs a browser-only agent over a committed
-snapshot computed by the Python retrievers from eight synthetic MIDI files.
-Regenerate that snapshot with `uv run python scripts/export_frontend_demo.py`.
-The offline agent runs on precomputed first-phrase matches and supports a
-subset of live commands. Whole-track similarity weights work in both modes.
+The public site searches all 3,867 tracks in the merged POP909 and Lakh Clean
+research catalog. It downloads title and artist metadata on load and fetches
+each similarity index when first used. Passage search matches the seed's opening
+phrase against up to 32 sampled passages per track using overlap between hashed
+fingerprints. Results show beat ranges and facet scores. Whole-track ranking
+uses weighted cosine on quantized features. The public command set includes
+melody, harmony, rhythm, harmony contrast, artist exclusions, and result
+follow-ups. The static files contain metadata, beat ranges, and derived features.
+
+Regenerate the snapshot after building the mixed catalog described in the
+[corpus report](real-corpus-evaluation.md):
+
+```sh
+uv run python scripts/export_public_catalog.py data/processed/pop909-plus-lakh.duckdb
+```
+
+The public data uses the [POP909 dataset](https://github.com/music-x-lab/POP909-Dataset)
+and the [Lakh MIDI Dataset](https://colinraffel.com/projects/lmd/)
+by Colin Raffel ([thesis citation](https://colinraffel.com/publications/thesis.pdf)).
+The exact-alignment benchmark in the corpus report evaluates the Python API,
+whose full passage index and scoring differ from the public snapshot.
 
 For the live research catalog, deploy FastAPI on an HTTPS-capable service with
 the DuckDB catalog available to the process. Set the repository variable

@@ -1,20 +1,27 @@
-import data from './demo-catalog.json';
-
 export type Focus = 'melody' | 'harmony' | 'rhythm';
 export type Weights = Record<Focus, number>;
-export type Track = (typeof data.tracks)[number];
+export type Track = {
+  track_id: string;
+  title: string;
+  artist: string;
+  dataset: string;
+};
 export type BeatRange = { start: number; end: number };
-export type Evidence = {
+type PassageSpans = {
   query: BeatRange;
   match: BeatRange;
-  query_pitches: number[];
-  match_pitches: number[];
-  matched_intervals: number;
-  query_intervals: number;
-  transposition_semitones: number | null;
-  query_chords: string[];
-  match_chords: string[];
 };
+export type Evidence =
+  | PassageSpans
+  | (PassageSpans & {
+      query_pitches: number[];
+      match_pitches: number[];
+      matched_intervals: number;
+      query_intervals: number;
+      transposition_semitones: number | null;
+      query_chords: string[];
+      match_chords: string[];
+    });
 export type Match = {
   track: Track;
   score: number;
@@ -30,7 +37,7 @@ type Recommendation = {
   harmonic_similarity: number;
   rhythmic_similarity: number;
 };
-type Intent = {
+export type Intent = {
   track_id: string;
   focus: Focus;
   different_harmony: boolean;
@@ -45,12 +52,9 @@ export type Reply = {
   explained: Match | null;
 };
 
-export const demoTracks = data.tracks;
 export const initialWeights: Weights = { melody: 70, harmony: 20, rhythm: 10 };
 export const facets: Focus[] = ['melody', 'harmony', 'rhythm'];
-const passages: Record<string, Record<Focus, Match[]>> = data.passages;
-const similarities: Record<string, Recommendation[]> = data.similarities;
-const demoHelp =
+const commandHelp =
   'Try “same melody”, “match rhythm”, “different harmony”, or “why result 1?”.';
 
 function shape(item: Recommendation): Match {
@@ -63,28 +67,11 @@ function shape(item: Recommendation): Match {
   };
 }
 
-export function demoRanking(track: string, weights: Weights): Match[] {
-  const total = weights.melody + weights.harmony + weights.rhythm;
-  if (!total) return [];
-  return (similarities[track] ?? [])
-    .map((item) => ({
-      ...shape(item),
-      score:
-        (weights.melody * item.melodic_similarity +
-          weights.harmony * item.harmonic_similarity +
-          weights.rhythm * item.rhythmic_similarity) /
-        total,
-    }))
-    .sort(
-      (a, b) =>
-        b.score - a.score || a.track.track_id.localeCompare(b.track.track_id),
-    );
-}
-
-export function demoTurn(
+export function catalogTurn(
   message: string,
   seed: string,
   previous: Reply | null,
+  retrieve: (query: Intent) => Match[],
 ): Reply {
   let query: Intent = previous?.query ?? {
     track_id: seed,
@@ -101,7 +88,7 @@ export function demoTurn(
     results: Match[],
     evidence: Match | null,
   ): Reply => ({
-    session_id: 'demo',
+    session_id: 'public-catalog',
     status,
     message: text,
     query: status === 'ok' ? query : (previous?.query ?? null),
@@ -169,11 +156,11 @@ export function demoTurn(
     } else if (
       !['search', 'find similar passages', 'try again'].includes(clause)
     ) {
-      return respond('clarify', demoHelp, last, null);
+      return respond('clarify', commandHelp, last, null);
     }
     search = true;
   }
-  if (!search && !explained) return respond('clarify', demoHelp, last, null);
+  if (!search && !explained) return respond('clarify', commandHelp, last, null);
   if (query.focus === 'harmony' && query.different_harmony) {
     return respond(
       'clarify',
@@ -182,21 +169,12 @@ export function demoTurn(
       null,
     );
   }
-  const results = search
-    ? (passages[query.track_id]?.[query.focus] ?? []).filter(
-        (hit) =>
-          !query.excluded_artists.includes(hit.track.artist) &&
-          (!query.different_harmony ||
-            (hit.harmony !== null && hit.harmony <= 0.5)),
-      )
-    : last;
-  const evidence = explained?.evidence;
-  const response =
-    explained && evidence
-      ? `${explained.track.title} matches ${evidence.matched_intervals} of ${evidence.query_intervals} intervals at beats ${beatLabel(evidence.match)}.`
-      : results.length
-        ? `Found ${results.length} matching tracks.`
-        : 'No passages meet these controls.';
+  const results = search ? retrieve(query) : last;
+  const response = explained?.evidence
+    ? `${explained.track.title} has ${Math.round(explained.score * 100)}% ${previous?.query?.focus ?? query.focus} fingerprint overlap at beats ${beatLabel(explained.evidence.match)}.`
+    : results.length
+      ? `Found ${results.length} matching tracks.`
+      : 'No passages meet these controls.';
   return respond('ok', response, results, explained);
 }
 

@@ -97,7 +97,8 @@ def insert_arrow(connection: duckdb.DuckDBPyConnection, sql: str, rows: pa.Table
         connection.unregister("catalog_batch")
 
 
-def _decode(features: str) -> PassageTrack:
+def decode_passage_track(features: str) -> PassageTrack:
+    """Decode a passage track stored in the catalog."""
     item = json.loads(features)
     return PassageTrack(
         tuple(item["pitches"]),
@@ -125,7 +126,7 @@ class PassageRepository(CatalogRepository):
             ).fetchone()
             if row is None:
                 raise KeyError("Seed track has no indexed melody of at least four notes.")
-            seed = _decode(row[0])
+            seed = decode_passage_track(row[0])
             start, end = 0, min(8, len(seed.pitches))
             if query.beats is not None:
                 start = bisect_left(seed.onsets, query.beats.start)
@@ -177,7 +178,7 @@ class PassageRepository(CatalogRepository):
         for row in rows:
             track_id = str(row[0])
             if track_id not in features:
-                features[track_id] = _decode(row[11])
+                features[track_id] = decode_passage_track(row[11])
             melody, harmony, rhythm, evidence = compare_passages(
                 seed,
                 features[track_id],
