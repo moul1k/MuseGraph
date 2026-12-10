@@ -4,7 +4,7 @@ import logging
 from pathlib import Path
 from typing import Literal
 
-from pydantic import field_validator
+from pydantic import SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -22,6 +22,9 @@ class Settings(BaseSettings):
     log_json: bool = True
     catalog_path: Path = Path("data/processed/catalog.duckdb")
     cors_origins: str = "http://localhost:3000"
+    planner_url: str = ""
+    planner_model: str = "qwen3-0.6b"
+    planner_api_key: SecretStr | None = None
 
     @property
     def cors_origin_list(self) -> list[str]:

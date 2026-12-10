@@ -171,13 +171,13 @@ export default function Home() {
   }
 
   async function runPrompt(message: string) {
-    if (!seed || !message.trim() || busy || (!endpoint && !catalog)) return;
+    if (!message.trim() || busy || (!endpoint && (!catalog || !seed))) return;
     setBusy(true);
     setError('');
     try {
       if (endpoint) {
-        setReply(await liveTurn(endpoint, message, seed.track_id, reply));
-      } else if (catalog) {
+        setReply(await liveTurn(endpoint, message, seed?.track_id, reply));
+      } else if (catalog && seed) {
         await catalog.preparePassages();
         setReply(
           catalogTurn(message, seed.track_id, reply, (intent) =>
@@ -420,7 +420,7 @@ export default function Home() {
                   <Button
                     type="submit"
                     className="h-10 px-4"
-                    disabled={busy || !seed || !prompt.trim()}
+                    disabled={busy || (!seed && !endpoint) || !prompt.trim()}
                   >
                     Ask
                   </Button>
@@ -468,12 +468,25 @@ export default function Home() {
                           ` · Beats ${beatLabel(reply.query.beats)}`}
                         {reply.query.different_harmony &&
                           ' · Different harmony'}
+                        {reply.different_artist && ' · Different artist'}
                         {!!reply.query.excluded_artists.length &&
                           ` · Excluded ${reply.query.excluded_artists.join(', ')}`}
                       </p>
                     )}
                     {reply.explained?.evidence && (
                       <Alignment match={reply.explained} />
+                    )}
+                    {!!reply.trace?.length && (
+                      <details className="mt-3 text-muted-foreground">
+                        <summary className="cursor-pointer text-foreground">
+                          How it searched
+                        </summary>
+                        <ol className="ml-4 mt-1 list-decimal space-y-1">
+                          {reply.trace.map((step) => (
+                            <li key={step}>{step}</li>
+                          ))}
+                        </ol>
+                      </details>
                     )}
                   </div>
                 )}

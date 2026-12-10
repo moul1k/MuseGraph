@@ -7,10 +7,13 @@ import pytest
 from fastapi.testclient import TestClient
 from typer.testing import CliRunner
 
+from musegraph.agents.discovery import DiscoveryState, DiscoveryTurn
+from musegraph.agents.planner import Plan
 from musegraph.api.app import create_app
 from musegraph.catalog.builder import build_catalog
 from musegraph.catalog.passages import PassageQuery, PassageRepository
 from musegraph.cli import app
+from musegraph.evaluation.discovery_replay import Scenario, evaluate_discovery
 from musegraph.evaluation.passage_benchmark import BenchmarkManifest, evaluate_passages
 from musegraph.retrieval.passages import BeatRange
 
@@ -155,10 +158,42 @@ def test_passage_endpoint_rejects_invalid_spans_and_stale_sessions(passage_catal
     assert (
         client.post(
             "/discovery/turn",
-            json={
-                "session_id": "0" * 32,
-                "message": "search",
-            },
+            json={"session_id": "0" * 32, "message": "search"},
         ).status_code
         == 404
     )
+
+
+class FixedPlanner:
+    def plan(self, turn: DiscoveryTurn, state: DiscoveryState | None) -> tuple[Plan, int]:
+        assert turn.message == "Keep the tune with another performer"
+        assert state is None
+        return Plan(action="search", focus="melody", different_artist=True), 50
+
+
+def test_replays_model_route_and_baseline_against_same_catalog(passage_catalog: Path) -> None:
+    scenario = Scenario.model_validate(
+        {
+            "id": "other-performer",
+            "category": "retention",
+            "seed": "Seed",
+            "turns": [
+                {
+                    "message": "Keep the tune with another performer",
+                    "distinct_artist": True,
+                    "min_hits": 1,
+                },
+                {"message": "Why result 1?", "explain": 1, "preserve_state": True},
+                {"message": "Same melody", "distinct_artist": True, "min_hits": 1},
+            ],
+        }
+    )
+    report = evaluate_discovery(passage_catalog, [scenario], FixedPlanner())
+    summary = report["summary"]
+    assert isinstance(summary, dict)
+    assert summary["grammar"]["scenarios_passed"] == 0
+    assert summary["planner"]["scenarios_passed"] == 1
+    assert summary["planner"]["retrieval_calls"] == 2
+    assert summary["planner_retry"]["scenarios_passed"] == 1
+    assert summary["planner_retry"]["retry_turns"] == 2
+    assert summary["planner_retry"]["model_tokens"] == 50

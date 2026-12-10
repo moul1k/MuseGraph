@@ -7,11 +7,13 @@ from uuid import uuid4
 from fastapi import APIRouter, HTTPException
 
 from musegraph.agents.discovery import DiscoveryReply, DiscoveryState, DiscoveryTurn, run_turn
+from musegraph.agents.planner import Planner, PlannerUnavailable
+from musegraph.agents.workflow import run_agent
 from musegraph.catalog.passages import PassageIndexUnavailable, PassageQuery, PassageRepository
 from musegraph.retrieval.passages import PassageHit
 
 
-def discovery_router(repository: PassageRepository) -> APIRouter:
+def discovery_router(repository: PassageRepository, planner: Planner | None = None) -> APIRouter:
     """Mount a bounded, process-local session store."""
     router = APIRouter()
     sessions: OrderedDict[str, DiscoveryState | None] = OrderedDict()
@@ -36,7 +38,13 @@ def discovery_router(repository: PassageRepository) -> APIRouter:
                 raise HTTPException(status_code=404, detail="Session expired. Start a new search.")
             previous = sessions.get(session_id)
         try:
-            outcome = run_turn(repository, turn, previous)
+            outcome = (
+                run_agent(repository, turn, previous, planner)
+                if planner
+                else run_turn(repository, turn, previous)
+            )
+        except PlannerUnavailable as error:
+            raise HTTPException(status_code=503, detail=str(error)) from error
         except (FileNotFoundError, PassageIndexUnavailable) as error:
             raise HTTPException(status_code=503, detail="Passage catalog unavailable.") from error
         state = outcome.state
@@ -56,6 +64,8 @@ def discovery_router(repository: PassageRepository) -> APIRouter:
             query=state.query if state else None,
             results=state.hits if state else (),
             explained=outcome.explained,
+            trace=outcome.trace,
+            different_artist=state.different_artist if state else False,
         )
 
     return router

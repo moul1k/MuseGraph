@@ -115,7 +115,9 @@ class PassageRepository(CatalogRepository):
         super().__init__(path)
         self.shortlist_size = shortlist_size
 
-    def retrieve(self, query: PassageQuery) -> list[PassageHit]:
+    def retrieve(
+        self, query: PassageQuery, *, shortlist_size: int | None = None
+    ) -> list[PassageHit]:
         with self._connect() as connection:
             if not connection.execute(
                 "SELECT 1 FROM information_schema.tables WHERE table_name = 'passage_tracks'"
@@ -169,7 +171,7 @@ class PassageRepository(CatalogRepository):
                     end - start,
                     query.track_id,
                     [artist.strip().lower() for artist in query.excluded_artists],
-                    self.shortlist_size,
+                    shortlist_size if shortlist_size is not None else self.shortlist_size,
                 ],
             ).fetchall()
 

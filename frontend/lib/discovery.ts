@@ -51,6 +51,8 @@ export type Reply = {
   query: Intent | null;
   results: Match[];
   explained: Match | null;
+  trace?: string[];
+  different_artist?: boolean;
 };
 
 export const initialWeights: Weights = { melody: 70, harmony: 20, rhythm: 10 };
@@ -246,7 +248,7 @@ export async function liveRanking(
 export function liveTurn(
   endpoint: string,
   message: string,
-  trackId: string,
+  trackId: string | undefined,
   prior: Reply | null,
 ) {
   return request<Reply>(

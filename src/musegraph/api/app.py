@@ -5,6 +5,7 @@ from pathlib import Path
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
+from musegraph.agents.planner import ChatPlanner
 from musegraph.api.discovery import discovery_router
 from musegraph.api.schemas import (
     CatalogStatus,
@@ -34,7 +35,16 @@ def create_app(catalog_path: Path | None = None) -> FastAPI:
         allow_methods=["GET", "POST"],
         allow_headers=["Content-Type"],
     )
-    application.include_router(discovery_router(PassageRepository(repository.path)))
+    planner = (
+        ChatPlanner(
+            settings.planner_url,
+            settings.planner_model,
+            settings.planner_api_key.get_secret_value() if settings.planner_api_key else None,
+        )
+        if settings.planner_url
+        else None
+    )
+    application.include_router(discovery_router(PassageRepository(repository.path), planner))
 
     @application.get("/health", response_model=CatalogStatus)
     def health() -> CatalogStatus:

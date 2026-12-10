@@ -1,6 +1,7 @@
 """Bounded, deterministic planning for passage-search conversations."""
 
 import re
+from collections.abc import Callable
 from dataclasses import dataclass
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -12,6 +13,7 @@ HELP = (
     'Try "same melody but different harmony", "beats 0-8", '
     '"exclude the first artist", "more like result 2", or "why result 2?".'
 )
+SELECT_SEED = "Select a seed track first."
 _ORDINALS = {"first": 1, "second": 2, "third": 3}
 _REFERENCE = r"(?:result\s+([1-9][0-9]?)|(first|second|third)\s+result)"
 _RANGE = re.compile(r"beats?\s+(\d+(?:\.\d+)?)\s*[-\u2013]\s*(\d+(?:\.\d+)?)")
@@ -23,6 +25,7 @@ class DiscoveryState:
 
     query: PassageQuery
     hits: tuple[PassageHit, ...] = ()
+    different_artist: bool = False
 
 
 class DiscoveryTurn(BaseModel):
@@ -44,6 +47,8 @@ class DiscoveryReply(BaseModel):
     query: PassageQuery | None
     results: tuple[PassageHit, ...]
     explained: PassageHit | None = None
+    trace: tuple[str, ...] = ()
+    different_artist: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -52,6 +57,10 @@ class TurnOutcome:
     status: str
     message: str
     explained: PassageHit | None = None
+    trace: tuple[str, ...] = ()
+    model_tokens: int = 0
+    retrieval_calls: int = 0
+    needs_planning: bool = False
 
 
 def _result(hits: tuple[PassageHit, ...], number: int) -> PassageHit:
@@ -65,7 +74,8 @@ def _referenced(hits: tuple[PassageHit, ...], match: re.Match[str]) -> PassageHi
     return _result(hits, int(number) if number else _ORDINALS[ordinal])
 
 
-def _explain(hit: PassageHit) -> str:
+def explain_hit(hit: PassageHit) -> str:
+    """Describe the evidence returned by the retriever."""
     evidence = hit.evidence
     message = (
         f"{hit.track.title}, beats {evidence.match.start:g} to {evidence.match.end:g}, "
@@ -81,7 +91,11 @@ def _explain(hit: PassageHit) -> str:
 
 
 def run_turn(
-    repository: PassageRepository, turn: DiscoveryTurn, previous: DiscoveryState | None
+    repository: PassageRepository,
+    turn: DiscoveryTurn,
+    previous: DiscoveryState | None,
+    *,
+    retrieve: Callable[[PassageQuery], list[PassageHit]] | None = None,
 ) -> TurnOutcome:
     """Resolve references against the previous list and execute at most one search."""
     query = previous.query if previous else None
@@ -97,13 +111,14 @@ def run_turn(
     clauses = re.split(r"[,;]\s*(?:(?:and|but)\s+)?|\s+(?:but|and)\s+", command)
     changed = query != (previous.query if previous else None)
     explained: PassageHit | None = None
+    calls = 0
 
     try:
         for clause in map(str.strip, clauses):
             if clause in {"keep that constraint", "keep the constraints", "keep that"}:
                 continue
             if query is None:
-                return TurnOutcome(previous, "clarify", "Select a seed track first.")
+                return TurnOutcome(previous, "clarify", SELECT_SEED, needs_planning=True)
             if clause in {"find similar passages", "find passages", "search", "try again"}:
                 changed = True
             elif clause == "find another piece with this phrase's melody":
@@ -146,18 +161,29 @@ def run_turn(
             ):
                 explained = _referenced(hits, why)
             else:
-                return TurnOutcome(previous, "clarify", HELP)
+                return TurnOutcome(previous, "clarify", HELP, needs_planning=True)
         if changed and query is not None:
-            hits = tuple(repository.retrieve(query))
+            calls = 1
+            hits = tuple((retrieve or repository.retrieve)(query))
     except KeyError as error:
-        return TurnOutcome(previous, "clarify", str(error.args[0]))
+        return TurnOutcome(previous, "clarify", str(error.args[0]), retrieval_calls=calls)
     except PassageIndexUnavailable:
         raise
     except ValueError as error:
-        return TurnOutcome(previous, "clarify", str(error))
+        return TurnOutcome(previous, "clarify", str(error), retrieval_calls=calls)
 
     if query is None or (not changed and explained is None):
-        return TurnOutcome(previous, "clarify", HELP)
-    state = DiscoveryState(query, hits) if changed else previous
+        return TurnOutcome(previous, "clarify", HELP, needs_planning=True)
+    state = (
+        DiscoveryState(query, hits, previous.different_artist if previous else False)
+        if changed
+        else previous
+    )
     message = f"Found {len(hits)} matching tracks." if hits else "No passages meet these controls."
-    return TurnOutcome(state, "ok", _explain(explained) if explained else message, explained)
+    return TurnOutcome(
+        state,
+        "ok",
+        explain_hit(explained) if explained else message,
+        explained,
+        retrieval_calls=int(changed),
+    )

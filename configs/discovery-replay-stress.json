@@ -1,0 +1,18 @@
+[
+  {
+    "id": "limited-shortlist-recovery",
+    "category": "shortlist-stress",
+    "seed": "I Believe",
+    "shortlist_size": 16,
+    "turns": [
+      {
+        "message": "Find a song with that tune, different chords, and a different artist",
+        "focus": "melody",
+        "contrast": true,
+        "distinct_artist": true,
+        "min_hits": 10
+      },
+      {"message": "Why result 1?", "explain": 1, "preserve_state": true}
+    ]
+  }
+]

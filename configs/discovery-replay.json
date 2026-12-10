@@ -1,0 +1,53 @@
+[
+  {"id":"opening-alternate","category":"reference","seed":"I Believe","turns":[
+    {"message":"Same melody","focus":"melody","contrast":false,"min_hits":5},
+    {"message":"Why result 1?","explain":1,"preserve_state":true}]},
+  {"id":"groove-paraphrase","category":"paraphrase","seed":"I'm A Believer","turns":[
+    {"message":"Find passages with a similar groove","focus":"rhythm","min_hits":5},
+    {"message":"What makes the third result similar?","explain":3,"preserve_state":true}]},
+  {"id":"chord-contrast","category":"retention","seed":"El Scorcho","turns":[
+    {"message":"Keep the tune but change the chords","focus":"melody","contrast":true,"min_hits":3},
+    {"message":"Exclude the first artist","contrast":true,"exclude_previous_artist":1,"min_hits":3},
+    {"message":"Match the rhythm and keep those constraints","focus":"rhythm","contrast":true,"retain_exclusions":true,"min_hits":3}]},
+  {"id":"artist-contrast","category":"retention","seed":"I Believe","turns":[
+    {"message":"Find that tune by a different artist","focus":"melody","distinct_artist":true,"min_hits":3},
+    {"message":"Keep the exclusion and compare rhythm","focus":"rhythm","distinct_artist":true,"min_hits":3}]},
+  {"id":"reseed-and-explain","category":"reference","seed":"I Believe","turns":[
+    {"message":"Same melody","min_hits":5},
+    {"message":"More like result 1","pivot":1,"min_hits":3},
+    {"message":"Show me why result 1 matches","explain":1,"preserve_state":true}]},
+  {"id":"release-harmony","category":"retention","seed":"I'm A Believer","turns":[
+    {"message":"Same melody but different harmony","contrast":true,"min_hits":2},
+    {"message":"Allow similar harmony","contrast":false,"min_hits":5}]},
+  {"id":"explicit-beats","category":"beat-range","seed":"I Believe","turns":[
+    {"message":"Same melody, beats 17.6-22","focus":"melody","beats":{"start":17.6,"end":22},"min_hits":3},
+    {"message":"Explain result 2","explain":2,"preserve_state":true}]},
+  {"id":"paraphrased-beats","category":"beat-range","seed":"I Believe","turns":[
+    {"message":"Match the tune between beats 17.6 and 22","focus":"melody","beats":{"start":17.6,"end":22},"min_hits":3}]},
+  {"id":"title-lookup","category":"lookup","turns":[
+    {"message":"Find a similar melody to El Scorcho","seed":"El Scorcho","focus":"melody","min_hits":5}]},
+  {"id":"alternate-script","category":"lookup","turns":[
+    {"message":"Use 夜曲 as the seed and find the same melody","seed":"夜曲","focus":"melody","min_hits":3}]},
+  {"id":"ambiguous-title","category":"clarification","turns":[
+    {"message":"Find a similar melody to One","status":"clarify","preserve_state":true}]},
+  {"id":"invalid-reference","category":"clarification","seed":"I Believe","turns":[
+    {"message":"Same melody","min_hits":5},
+    {"message":"Why result 19?","status":"clarify","preserve_state":true},
+    {"message":"Why result 2?","explain":2,"preserve_state":true}]},
+  {"id":"unavailable-beats","category":"clarification","seed":"Believe.1","turns":[
+    {"message":"Match rhythm","focus":"rhythm","min_hits":5},
+    {"message":"Beats 9000-9010","status":"clarify","preserve_state":true}]},
+  {"id":"out-of-scope","category":"clarification","seed":"El Scorcho","turns":[
+    {"message":"Same melody","min_hits":5},
+    {"message":"Send these songs to my Spotify account","status":"clarify","preserve_state":true}]},
+  {"id":"harmony-paraphrase","category":"paraphrase","seed":"Believe.1","turns":[
+    {"message":"Find songs with a matching chord progression","focus":"harmony","min_hits":3},
+    {"message":"Why result 1?","explain":1,"preserve_state":true}]},
+  {"id":"contrast-lakh","category":"candidate-coverage","seed":"El Scorcho","turns":[
+    {"message":"Same melody but different harmony","contrast":true,"min_hits":5}]},
+  {"id":"contrast-pop","category":"candidate-coverage","seed":"123木头人","turns":[
+    {"message":"Same melody but different harmony","contrast":true,"min_hits":5}]},
+  {"id":"contrast-pivot","category":"candidate-coverage","seed":"夜曲","turns":[
+    {"message":"Same melody but different harmony","contrast":true,"min_hits":3},
+    {"message":"More like result 2","pivot":2,"contrast":true,"min_hits":3}]}
+]

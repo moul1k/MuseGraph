@@ -5,7 +5,11 @@ from pathlib import Path
 from typing import Annotated
 
 import typer
+from pydantic import TypeAdapter
 
+from musegraph.agents.planner import ChatPlanner
+from musegraph.config import Settings
+from musegraph.evaluation.discovery_replay import Scenario, evaluate_discovery
 from musegraph.evaluation.passage_benchmark import BenchmarkManifest, evaluate_passages
 
 app = typer.Typer(help="Run reproducible retrieval evaluations.", no_args_is_help=True)
@@ -30,4 +34,33 @@ def passages(
         with output.open("x", encoding="utf-8") as report:
             json.dump(results, report, indent=2)
         results = {key: value for key, value in results.items() if key != "per_query"}
+    typer.echo(json.dumps(results, indent=2))
+
+
+@app.command()
+def discovery(
+    catalog: Annotated[Path, typer.Argument(exists=True, dir_okay=False)],
+    manifest: Annotated[Path, typer.Argument(exists=True, dir_okay=False)],
+    output: Annotated[Path | None, typer.Option()] = None,
+) -> None:
+    """Replay fixed conversations against the grammar and model-based policies."""
+    settings = Settings()
+    if not settings.planner_url:
+        raise typer.BadParameter("Set MUSEGRAPH_PLANNER_URL to the inference endpoint's /v1 URL.")
+    planner = ChatPlanner(
+        settings.planner_url,
+        settings.planner_model,
+        settings.planner_api_key.get_secret_value() if settings.planner_api_key else None,
+    )
+    scenarios = TypeAdapter(list[Scenario]).validate_json(manifest.read_bytes())
+    if not scenarios or len({scenario.id for scenario in scenarios}) != len(scenarios):
+        raise typer.BadParameter("Use a nonempty manifest with unique scenario IDs.")
+    results = evaluate_discovery(
+        catalog, scenarios, planner, progress=lambda line: typer.echo(line, err=True)
+    )
+    results["planner_model"] = planner.model
+    if output:
+        with output.open("x", encoding="utf-8") as report:
+            json.dump(results, report, indent=2)
+        results = {key: value for key, value in results.items() if key != "turns"}
     typer.echo(json.dumps(results, indent=2))

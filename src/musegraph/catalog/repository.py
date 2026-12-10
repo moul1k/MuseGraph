@@ -66,6 +66,20 @@ class CatalogRepository:
             for row in rows
         ]
 
+    def track(self, track_id: str) -> TrackSummary:
+        """Resolve one exact track ID to its catalog identity."""
+        with self._connect() as connection:
+            row = connection.execute(
+                """
+                SELECT track_id, title, artist, dataset, duration, note_count, tempo, key, mode
+                FROM tracks WHERE track_id = ?
+                """,
+                [track_id],
+            ).fetchone()
+        if row is None:
+            raise KeyError("That seed track is no longer in the catalog.")
+        return TrackSummary.model_validate(dict(zip(TrackSummary.model_fields, row, strict=True)))
+
     def recommend(
         self,
         seed_track_ids: list[str],
