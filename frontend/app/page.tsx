@@ -77,11 +77,13 @@ export default function Home() {
     let current = true;
     const controller = new AbortController();
     if (endpoint) {
-      apiTracks(endpoint, 'I Believe', controller.signal)
+      const signal = AbortSignal.any([
+        controller.signal,
+        AbortSignal.timeout(endpoint === localEndpoint ? 12_000 : 90_000),
+      ]);
+      apiTracks(endpoint, 'I Believe', signal)
         .then(async (result) =>
-          result.tracks.length
-            ? result
-            : apiTracks(endpoint, '', controller.signal),
+          result.tracks.length ? result : apiTracks(endpoint, '', signal),
         )
         .then((result) => {
           if (!current) return;
@@ -100,7 +102,8 @@ export default function Home() {
         .catch((failure: unknown) => {
           if (!current) return;
           setCatalogError(
-            endpoint === localEndpoint && failure instanceof TypeError
+            endpoint === localEndpoint &&
+              (failure instanceof TypeError || signal.aborted)
               ? 'Could not reach the local API on port 8000. Start MuseGraph and allow loopback access if your browser asks.'
               : errorMessage(failure),
           );
@@ -318,20 +321,32 @@ export default function Home() {
             </p>
           )}
           {catalogError && (
-            <Button
-              variant="outline"
-              className="mt-3"
-              onClick={() => {
-                setCatalogError('');
-                setRetry(retry + 1);
-              }}
-            >
-              Retry
-            </Button>
+            <div className="mt-3 flex items-center gap-3">
+              <Button
+                variant="outline"
+                onClick={() => {
+                  setCatalogError('');
+                  setRetry(retry + 1);
+                }}
+              >
+                Retry
+              </Button>
+              {endpoint === localEndpoint && !hostedEndpoint && (
+                <a
+                  className="text-xs text-primary underline"
+                  href="http://127.0.0.1:3000/"
+                >
+                  Open local preview
+                </a>
+              )}
+            </div>
           )}
-          {(catalog || catalogCount !== null) && (
+          {(endpoint ? catalogCount !== null : !!catalog) && (
             <p className="mt-3 border-t pt-3 text-xs text-muted-foreground">
-              {(catalog?.tracks.length ?? catalogCount)?.toLocaleString()}{' '}
+              {(endpoint
+                ? catalogCount
+                : catalog?.tracks.length
+              )?.toLocaleString()}{' '}
               indexed tracks
               {!endpoint && (
                 <a
