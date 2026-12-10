@@ -1,0 +1,4 @@
+subdivisions_per_beat: 4
+ngram_size: 3
+deduplicate_simultaneous_onsets: true
+

@@ -1,0 +1,9 @@
+# Phase 2 baseline melody-track salience configuration.
+minimum_notes: 3
+target_note_density: 4.0
+monophony_weight: 0.35
+register_weight: 0.20
+density_weight: 0.15
+note_count_weight: 0.15
+instrument_weight: 0.15
+

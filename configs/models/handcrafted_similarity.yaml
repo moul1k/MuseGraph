@@ -1,0 +1,21 @@
+melody:
+  interval_ngram_size: 3
+  weights:
+    interval_tfidf: 0.40
+    contour_edit: 0.15
+    interval_edit: 0.15
+    interval_dtw: 0.15
+    pitch_class_cosine: 0.15
+harmony:
+  weights:
+    roman_tfidf: 0.55
+    roman_edit: 0.30
+    transition_cosine: 0.15
+rhythm:
+  weights:
+    ngram_tfidf: 0.35
+    onset_pattern_cosine: 0.25
+    ioi_dtw: 0.20
+    duration_dtw: 0.10
+    descriptor_similarity: 0.10
+

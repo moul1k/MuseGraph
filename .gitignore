@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+.uv-cache/
+.uv-python/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Build outputs
+build/
+dist/
+site/
+
+# Data and experiment artifacts (keep documentation and sentinels)
+data/*
+!data/README.md
+artifacts/
+mlruns/
+*.parquet
+*.duckdb
+*.faiss
+*.npy
+*.npz
+*.mid
+*.midi
+
+# Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.wrangler/

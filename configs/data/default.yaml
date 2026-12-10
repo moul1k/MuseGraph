@@ -1,0 +1,7 @@
+# Default locations used by MIDI ingestion workflows.
+data_root: data/raw/midi
+output_dir: data/processed/midi
+recursive: true
+extensions:
+  - .mid
+  - .midi

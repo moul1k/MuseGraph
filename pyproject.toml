@@ -1,0 +1,64 @@
+[project]
+name = "musegraph"
+version = "0.1.0"
+description = "Research-oriented, structure-aware music discovery and recommendation."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { text = "MIT" }
+authors = [{ name = "MuseGraph contributors" }]
+dependencies = [
+  "duckdb>=1.4,<2",
+  "fastapi>=0.117,<1",
+  "mido>=1.3,<2",
+  "polars>=1.22,<2",
+  "pydantic>=2.10,<3",
+  "pydantic-settings>=2.7,<3",
+  "pyarrow>=19,<24",
+  "typer>=0.15,<1",
+  "uvicorn>=0.35,<1",
+]
+
+[project.scripts]
+musegraph = "musegraph.cli:app"
+
+[dependency-groups]
+dev = [
+  "httpx>=0.28,<1",
+  "mypy>=1.14,<2",
+  "pre-commit>=4.0,<5",
+  "pytest>=8.3,<9",
+  "ruff>=0.9,<1",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/musegraph"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-config --strict-markers"
+cache_dir = ".uv-cache/pytest"
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src", "tests"]
+
+[[tool.mypy.overrides]]
+module = ["duckdb", "duckdb.*", "mido", "mido.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["pyarrow"]
+ignore_missing_imports = true
