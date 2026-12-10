@@ -6,13 +6,13 @@ import { Activity, AudioLines, Search, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
+  apiTracks,
   beatLabel,
   catalogTurn,
   facets,
   initialWeights,
   liveRanking,
   liveTurn,
-  request,
   type Match,
   type Reply,
   type Track,
@@ -20,10 +20,10 @@ import {
 } from '@/lib/discovery';
 import { loadPublicCatalog, type PublicCatalog } from '@/lib/public-catalog';
 
-const endpoint = (process.env.NEXT_PUBLIC_MUSEGRAPH_API_URL ?? '').replace(
-  /\/+$/,
-  '',
-);
+const hostedEndpoint = (
+  process.env.NEXT_PUBLIC_MUSEGRAPH_API_URL ?? ''
+).replace(/\/+$/, '');
+const localEndpoint = 'http://127.0.0.1:8000';
 const suggestions = [
   'Same melody',
   'Same melody but different harmony',
@@ -32,6 +32,7 @@ const suggestions = [
 const percent = (value: number) => Math.round(value * 100);
 
 export default function Home() {
+  const [endpoint, setEndpoint] = useState(hostedEndpoint);
   const [mode, setMode] = useState<'agent' | 'similarity'>('agent');
   const [search, setSearch] = useState('');
   const [catalog, setCatalog] = useState<PublicCatalog | null>(null);
@@ -73,8 +74,42 @@ export default function Home() {
     ].find((track) => track.track_id === reply?.query?.track_id) ?? seed;
 
   useEffect(() => {
-    if (endpoint) return;
     let current = true;
+    const controller = new AbortController();
+    if (endpoint) {
+      apiTracks(endpoint, 'I Believe', controller.signal)
+        .then(async (result) =>
+          result.tracks.length
+            ? result
+            : apiTracks(endpoint, '', controller.signal),
+        )
+        .then((result) => {
+          if (!current) return;
+          setTracks(result.tracks);
+          setCatalogCount(result.total_catalog_tracks);
+          setSeed(
+            result.tracks.find(
+              (track) =>
+                track.title === 'I Believe' &&
+                track.dataset.startsWith('pop909'),
+            ) ??
+              result.tracks[0] ??
+              null,
+          );
+        })
+        .catch((failure: unknown) => {
+          if (!current) return;
+          setCatalogError(
+            endpoint === localEndpoint && failure instanceof TypeError
+              ? 'Could not reach the local API on port 8000. Start MuseGraph and allow loopback access if your browser asks.'
+              : errorMessage(failure),
+          );
+        });
+      return () => {
+        current = false;
+        controller.abort();
+      };
+    }
     loadPublicCatalog()
       .then((loaded) => {
         if (!current) return;
@@ -92,7 +127,21 @@ export default function Home() {
     return () => {
       current = false;
     };
-  }, [retry]);
+  }, [endpoint, retry]);
+
+  function switchCatalog() {
+    setEndpoint(endpoint ? '' : hostedEndpoint || localEndpoint);
+    setSearch('');
+    setTracks([]);
+    setSeed(null);
+    setCatalogCount(null);
+    setReply(null);
+    setPrompt('');
+    setRanking([]);
+    setRanRanking(false);
+    setError('');
+    setCatalogError('');
+  }
 
   function selectTrack(track: Track) {
     setSeed(track);
@@ -104,17 +153,11 @@ export default function Home() {
 
   async function searchTracks(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!endpoint || !search.trim() || busy) return;
+    if (!endpoint || busy) return;
     setBusy(true);
     setError('');
     try {
-      const result = await request<{
-        tracks: Track[];
-        total_catalog_tracks: number;
-      }>(
-        endpoint,
-        `/tracks?query=${encodeURIComponent(search.trim())}&limit=12`,
-      );
+      const result = await apiTracks(endpoint, search.trim());
       setTracks(result.tracks);
       setCatalogCount(result.total_catalog_tracks);
     } catch (failure) {
@@ -205,9 +248,21 @@ export default function Home() {
           <div className="mb-4 flex items-center justify-between gap-2">
             <h2 className="font-semibold">Catalog</h2>
             <span className="text-xs text-primary">
-              {endpoint ? 'Live API' : 'POP909 · Lakh Clean'}
+              {endpoint ? 'Exact API' : 'POP909 · Lakh Clean'}
             </span>
           </div>
+          <Button
+            variant="outline"
+            className="mb-3 w-full"
+            disabled={busy}
+            onClick={switchCatalog}
+          >
+            {endpoint
+              ? 'Use browser catalog'
+              : hostedEndpoint
+                ? 'Connect exact API'
+                : 'Connect local API'}
+          </Button>
           <form onSubmit={searchTracks} className="flex gap-2">
             <Input
               aria-label="Search by title or artist"
@@ -222,7 +277,7 @@ export default function Home() {
                 type="submit"
                 size="icon-lg"
                 aria-label="Search catalog"
-                disabled={busy || !search.trim()}
+                disabled={busy || catalogCount === null}
               >
                 <Search />
               </Button>
@@ -252,14 +307,14 @@ export default function Home() {
             ))}
           </ul>
           {filtered.length === 0 && (
-            <p className="mt-3 text-sm text-muted-foreground">
-              {endpoint && !catalogCount
-                ? 'Search for a track to get started.'
-                : catalogError
-                  ? catalogError
-                  : catalog
-                    ? 'No matching tracks.'
-                    : 'Loading tracks…'}
+            <p
+              aria-live="polite"
+              className="mt-3 text-sm text-muted-foreground"
+            >
+              {catalogError ||
+                ((endpoint ? catalogCount !== null : !!catalog)
+                  ? 'No matching tracks.'
+                  : 'Loading tracks…')}
             </p>
           )}
           {catalogError && (
@@ -380,12 +435,11 @@ export default function Home() {
                     </Button>
                   )}
                 </div>
-                {!endpoint && (
-                  <p className="text-xs text-muted-foreground">
-                    Matches the opening phrase against sampled passages using
-                    MIDI fingerprints.
-                  </p>
-                )}
+                <p className="text-xs text-muted-foreground">
+                  {endpoint
+                    ? 'Searches the full passage index. Try “same melody” or add a range such as “beats 18–22”.'
+                    : 'Matches the opening phrase against sampled passages using MIDI fingerprints.'}
+                </p>
                 {reply && (
                   <div
                     aria-live="polite"
@@ -395,6 +449,8 @@ export default function Home() {
                     {reply.query && (
                       <p className="mt-1 text-muted-foreground">
                         Focus: {reply.query.focus}
+                        {reply.query.beats &&
+                          ` · Beats ${beatLabel(reply.query.beats)}`}
                         {reply.query.different_harmony &&
                           ' · Different harmony'}
                         {!!reply.query.excluded_artists.length &&

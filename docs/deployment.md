@@ -28,8 +28,26 @@ by Colin Raffel ([thesis citation](https://colinraffel.com/publications/thesis.p
 The exact-alignment benchmark in the corpus report evaluates the Python API,
 whose full passage index and scoring differ from the public snapshot.
 
-For the live research catalog, deploy FastAPI on an HTTPS-capable service with
-the DuckDB catalog available to the process. Set the repository variable
+## Exact API on the same computer
+
+With the merged catalog built, run this from the repository root in PowerShell:
+
+```powershell
+$env:MUSEGRAPH_CATALOG_PATH = 'data/processed/pop909-plus-lakh.duckdb'
+$env:MUSEGRAPH_CORS_ORIGINS = 'https://moul1k.github.io,http://127.0.0.1:3000,http://localhost:3000'
+uv run musegraph api serve --host 127.0.0.1 --port 8000
+```
+
+Open the [public demo](https://moul1k.github.io/MuseGraph/) on that computer and
+select **Connect local API**. Allow loopback access if your browser prompts.
+The API serves the full DuckDB index and returns aligned note evidence and beat
+ranges. Keep the API running while using the connection. If the browser blocks
+loopback connections, use the local frontend setup below.
+
+## Hosted exact API
+
+For exact matching from any device, deploy FastAPI on an HTTPS-capable service
+with the DuckDB catalog available to the process. Set the repository variable
 `MUSEGRAPH_API_URL` to the public API origin and add the Pages origin to the
 API's `MUSEGRAPH_CORS_ORIGINS`. Redeploy Pages after changing the variable.
 

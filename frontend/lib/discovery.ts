@@ -39,6 +39,7 @@ type Recommendation = {
 };
 export type Intent = {
   track_id: string;
+  beats?: BeatRange | null;
   focus: Focus;
   different_harmony: boolean;
   excluded_artists: string[];
@@ -199,6 +200,18 @@ export async function request<T>(
     );
   }
   return (await response.json()) as T;
+}
+
+export function apiTracks(
+  endpoint: string,
+  query: string,
+  signal?: AbortSignal,
+) {
+  return request<{ tracks: Track[]; total_catalog_tracks: number }>(
+    endpoint,
+    `/tracks?query=${encodeURIComponent(query)}&limit=12`,
+    { signal },
+  );
 }
 
 function post(body: object): RequestInit {

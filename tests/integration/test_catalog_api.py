@@ -39,6 +39,10 @@ def test_catalog_and_api_vertical_slice(
 
     client = TestClient(create_app(catalog_path))
     assert client.get("/health").json() == {"status": "ok", "catalog_tracks": 2}
+    browse = client.get("/tracks", params={"limit": 1})
+    assert browse.status_code == 200
+    assert browse.json()["total_catalog_tracks"] == 2
+    assert len(browse.json()["tracks"]) == 1
     response = client.get("/tracks", params={"query": "Transposed"})
     assert response.status_code == 200
     seed_id = response.json()["tracks"][0]["track_id"]

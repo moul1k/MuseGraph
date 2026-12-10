@@ -46,7 +46,7 @@ def create_app(catalog_path: Path | None = None) -> FastAPI:
 
     @application.get("/tracks", response_model=TrackSearchResponse)
     def search_tracks(
-        query: str = Query(min_length=1, max_length=200),
+        query: str = Query(default="", max_length=200),
         limit: int = Query(default=20, ge=1, le=50),
     ) -> TrackSearchResponse:
         try:
