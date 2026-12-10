@@ -7,7 +7,7 @@ from statistics import mean
 from typing import Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, TypeAdapter
 
 Choice = Literal["a", "b", "tie", "skip"]
 
@@ -118,7 +118,11 @@ def load_ballots(directory: Path) -> list[Ballot]:
     ballots = []
     for path in sorted(directory.glob("*.json")):
         try:
-            ballots.append(Ballot.model_validate_json(path.read_bytes()))
+            payload = path.read_bytes()
+            if payload.lstrip().startswith(b"["):
+                ballots.extend(TypeAdapter(list[Ballot]).validate_json(payload))
+            else:
+                ballots.append(Ballot.model_validate_json(payload))
         except ValueError as error:
             raise ValueError(f"Invalid listener ballot {path.name}: {error}") from error
     return ballots

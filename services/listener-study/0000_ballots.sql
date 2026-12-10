@@ -1,0 +1,4 @@
+CREATE TABLE ballots (
+  session TEXT PRIMARY KEY NOT NULL,
+  payload TEXT NOT NULL
+);

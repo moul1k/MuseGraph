@@ -35,6 +35,7 @@ jobs:
       - name: Build static site
         env:
           NEXT_PUBLIC_MUSEGRAPH_API_URL: ${{ vars.MUSEGRAPH_API_URL }}
+          NEXT_PUBLIC_MUSEGRAPH_BALLOT_URL: ${{ vars.MUSEGRAPH_BALLOT_URL }}
         run: pnpm build
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -14,6 +14,7 @@ type Ballot = {
 };
 
 const root = `${process.env.NEXT_PUBLIC_MUSEGRAPH_BASE_PATH ?? ''}/study`;
+const ballotEndpoint = process.env.NEXT_PUBLIC_MUSEGRAPH_BALLOT_URL;
 const choices = [
   ['a', 'A'],
   ['b', 'B'],
@@ -37,6 +38,7 @@ export function ListeningStudy() {
   const [choice, setChoice] = useState<Choice | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [submitted, setSubmitted] = useState(false);
   const audio = useRef<HTMLAudioElement[]>([]);
   const trial = manifest?.trials[ballot?.responses.length ?? 0];
 
@@ -102,6 +104,30 @@ export function ListeningStudy() {
     window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
+  async function submit() {
+    if (!ballotEndpoint || !ballot || trial || busy || submitted) return;
+    setBusy(true);
+    setError('');
+    try {
+      const response = await fetch(ballotEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(ballot),
+        signal: AbortSignal.timeout(15000),
+      });
+      if (!response.ok || (await response.json()).received !== true) {
+        throw new Error('No receipt');
+      }
+      setSubmitted(true);
+    } catch {
+      setError(
+        'We could not confirm your submission. Retry or download your ballot.',
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
+
   if (!manifest || !ballot) {
     return (
       <section className="space-y-4 rounded-xl border bg-card p-5">
@@ -110,8 +136,8 @@ export function ListeningStudy() {
         </h2>
         <p className="text-sm text-muted-foreground">
           Participation is optional. The ballot contains your choices, clip
-          order, and a random session ID. The page keeps responses in this tab
-          until you download them. You choose whether to share the file.
+          order, and a random session ID. Submit it to the study organizer or
+          keep a copy. The ballot contains no name or contact information.
         </p>
         <Button disabled={busy} onClick={() => void start()}>
           {busy ? 'Loading…' : 'Start listening'}
@@ -133,11 +159,29 @@ export function ListeningStudy() {
       <section className="space-y-4 rounded-xl border bg-card p-5">
         <h2 className="text-lg font-semibold">Listening complete</h2>
         <p className="text-sm text-muted-foreground">
-          You rated {rated} of {manifest.trials.length} comparisons. Download
-          your ballot and return it to the person who invited you if you want
-          your ratings included.
+          You rated {rated} of {manifest.trials.length} comparisons.
+          {!ballotEndpoint && ' Download your ballot to return it privately.'}
         </p>
-        <Button onClick={download}>Download ballot</Button>
+        {submitted && (
+          <output className="block">
+            Ratings received. Thank you for listening.
+          </output>
+        )}
+        {error && (
+          <p role="alert" className="text-sm text-destructive">
+            {error}
+          </p>
+        )}
+        <div className="flex flex-wrap gap-3">
+          {ballotEndpoint && !submitted && (
+            <Button disabled={busy} onClick={() => void submit()}>
+              {busy ? 'Submitting…' : 'Submit ratings'}
+            </Button>
+          )}
+          <Button variant="outline" onClick={download}>
+            Download ballot
+          </Button>
+        </div>
       </section>
     );
   }

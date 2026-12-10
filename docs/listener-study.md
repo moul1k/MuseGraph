@@ -35,12 +35,23 @@ this pilot cannot establish preference on POP909 or Lakh.
 
 ## Collect and score ballots
 
-Share the study URL and arrange a private way for participants to return the
-downloaded JSON. The page stores responses only in the open tab and asks for
-no name or contact information. It has no automatic submission. Avoid
-committing participant ballots or the organizer key. If you plan to recruit
+Share the study URL. Participants can submit directly after the last comparison
+and can download a copy. The ballot contains the choices, clip order, and random
+session ID. It asks for no name or contact information. Avoid committing
+participant ballots or the organizer key. If you plan to recruit
 through your university or use the results as formal research, check the
 study plan with the institution before recruiting.
+
+Open the [private results dashboard](https://musegraph-listener-results.mukulkumar.chatgpt.site/)
+with the organizer's ChatGPT account. It shows completed sessions, mean agent
+preference, and per-comparison votes for both methods. The dashboard export
+contains a JSON array of ballots. To run the local statistics on that export,
+place it in the ballot directory along with any individually returned ballots.
+
+GitHub Pages uses the `MUSEGRAPH_BALLOT_URL` repository variable to enable
+submission. The public endpoint accepts ballot writes from the Pages frontend.
+The organizer dashboard holds the database and blind key and authenticates reads.
+Worker sources and the database migration live in `services/listener-study`.
 
 Download the source MIDI files into `data/raw/listener-study/midi` using the
 source list. Name each file `<id>.mid`. Rebuild into an ignored directory to
