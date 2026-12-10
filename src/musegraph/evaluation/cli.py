@@ -9,6 +9,7 @@ from pydantic import TypeAdapter
 
 from musegraph.agents.planner import ChatPlanner
 from musegraph.config import Settings
+from musegraph.evaluation.cross_song import CrossSongManifest, evaluate_cross_song
 from musegraph.evaluation.discovery_replay import Scenario, evaluate_discovery
 from musegraph.evaluation.passage_benchmark import BenchmarkManifest, evaluate_passages
 
@@ -34,6 +35,22 @@ def passages(
         with output.open("x", encoding="utf-8") as report:
             json.dump(results, report, indent=2)
         results = {key: value for key, value in results.items() if key != "per_query"}
+    typer.echo(json.dumps(results, indent=2))
+
+
+@app.command()
+def cross_song(
+    catalog: Annotated[Path, typer.Argument(exists=True, dir_okay=False)],
+    manifest: Annotated[Path, typer.Argument(exists=True, dir_okay=False)],
+    output: Annotated[Path | None, typer.Option()] = None,
+) -> None:
+    """Compare exact passage rankings with whole-track cosine across different songs."""
+    cases = CrossSongManifest.model_validate_json(manifest.read_bytes())
+    results = evaluate_cross_song(catalog, cases)
+    if output is not None:
+        with output.open("x", encoding="utf-8") as report:
+            json.dump(results, report, indent=2)
+        results = {key: value for key, value in results.items() if key != "queries"}
     typer.echo(json.dumps(results, indent=2))
 
 

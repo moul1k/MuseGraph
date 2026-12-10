@@ -72,7 +72,10 @@ def _case(
     return None
 
 
-def _named_melodies(catalog: Path, midi_root: Path) -> tuple[dict[str, _NamedMelody], Counter[str]]:
+def named_melodies(
+    catalog: Path, midi_root: Path, *, canonical_only: bool = False
+) -> tuple[dict[str, _NamedMelody], Counter[str]]:
+    """Read verified publisher melody parts alongside the indexed note onsets."""
     with duckdb.connect(str(catalog), read_only=True) as connection:
         rows = connection.execute(
             """
@@ -88,6 +91,8 @@ def _named_melodies(catalog: Path, midi_root: Path) -> tuple[dict[str, _NamedMel
         source_path = midi_root / Path(source).name
         audit["indexed_recordings"] += 1
         canonical = "-v" not in source_path.stem
+        if canonical_only and not canonical:
+            continue
         suffix = "canonical" if canonical else "alternate"
         parsed = parse_midi(source_path)
         if parsed.parse_status != ParseStatus.SUCCESS or parsed.file_id != track_id:
@@ -137,7 +142,7 @@ def build_pop909_benchmark(
     catalog: Path, midi_root: Path, *, max_works: int = 100, k: int = 10
 ) -> tuple[BenchmarkManifest, dict[str, int]]:
     """Use exact interval occurrences on independently named melody tracks as weak labels."""
-    named, audit = _named_melodies(catalog, midi_root)
+    named, audit = named_melodies(catalog, midi_root)
     variants: dict[str, list[_NamedMelody]] = defaultdict(list)
     for stem, melody in named.items():
         if "-v" in stem:

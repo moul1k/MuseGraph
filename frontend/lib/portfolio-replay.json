@@ -1,0 +1,107 @@
+[
+  {
+    "prompt": "Find a song with that tune, different chords, and a different artist",
+    "message": "Found 10 matching tracks.",
+    "seed": "I Believe",
+    "differentHarmony": true,
+    "differentArtist": true,
+    "trace": [
+      "Parsed the request into a structured plan.",
+      "Searched for exact passage alignments.",
+      "Checked the returned matches against the active constraints."
+    ],
+    "hits": [
+      {
+        "title": "月半小夜曲",
+        "artist": "陈慧娴",
+        "score": 0.8571428571428571,
+        "harmony": 0.0
+      },
+      {
+        "title": "不爱我放了我 [059-v3]",
+        "artist": "许茹芸",
+        "score": 0.8571428571428571,
+        "harmony": 0.0
+      },
+      {
+        "title": "天高地厚 [287-v1]",
+        "artist": "信乐团",
+        "score": 0.8571428571428571,
+        "harmony": 0.2857142857142857
+      }
+    ],
+    "evidence": null
+  },
+  {
+    "prompt": "More like result 2",
+    "message": "Found 10 matching tracks.",
+    "seed": "不爱我放了我 [059-v3]",
+    "differentHarmony": true,
+    "differentArtist": true,
+    "trace": [
+      "Recognized a supported discovery command.",
+      "Searched for exact passage alignments.",
+      "Checked the returned matches against the active constraints."
+    ],
+    "hits": [
+      {
+        "title": "月半小夜曲",
+        "artist": "陈慧娴",
+        "score": 1.0,
+        "harmony": 0.4444444444444444
+      },
+      {
+        "title": "天高地厚 [287-v1]",
+        "artist": "信乐团",
+        "score": 1.0,
+        "harmony": 0.0
+      },
+      {
+        "title": "天高地厚",
+        "artist": "信乐团",
+        "score": 1.0,
+        "harmony": 0.0
+      }
+    ],
+    "evidence": null
+  },
+  {
+    "prompt": "Why result 1?",
+    "message": "月半小夜曲, beats 104.673 to 110.929, matches 6 of 6 query intervals. The aligned intervals shift by +1 semitones. Estimated chord-sequence similarity is 44%.",
+    "seed": "不爱我放了我 [059-v3]",
+    "differentHarmony": true,
+    "differentArtist": true,
+    "trace": [
+      "Recognized a supported discovery command.",
+      "Read alignment evidence from the previous results."
+    ],
+    "hits": [
+      {
+        "title": "月半小夜曲",
+        "artist": "陈慧娴",
+        "score": 1.0,
+        "harmony": 0.4444444444444444
+      },
+      {
+        "title": "天高地厚 [287-v1]",
+        "artist": "信乐团",
+        "score": 1.0,
+        "harmony": 0.0
+      },
+      {
+        "title": "天高地厚",
+        "artist": "信乐团",
+        "score": 1.0,
+        "harmony": 0.0
+      }
+    ],
+    "evidence": {
+      "matched": 6,
+      "intervals": 6,
+      "query": [20.247916666666665, 25.70625],
+      "match": [104.67291666666667, 110.92916666666666],
+      "shift": 1,
+      "harmony": 0.4444444444444444
+    }
+  }
+]

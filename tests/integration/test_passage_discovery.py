@@ -13,6 +13,7 @@ from musegraph.api.app import create_app
 from musegraph.catalog.builder import build_catalog
 from musegraph.catalog.passages import PassageQuery, PassageRepository
 from musegraph.cli import app
+from musegraph.evaluation.cross_song import CrossSongCase, CrossSongManifest, evaluate_cross_song
 from musegraph.evaluation.discovery_replay import Scenario, evaluate_discovery
 from musegraph.evaluation.passage_benchmark import BenchmarkManifest, evaluate_passages
 from musegraph.retrieval.passages import BeatRange
@@ -68,6 +69,27 @@ def test_retrieves_and_localizes_a_transposed_phrase(passage_catalog: Path) -> N
     assert embedded.evidence.transposition_semitones == 5
     assert embedded.evidence.matched_intervals == 7
     assert len({hit.track.track_id for hit in results}) == len(results)
+
+
+def test_cross_song_scores_both_rankers_inside_the_same_pool(passage_catalog: Path) -> None:
+    repo = PassageRepository(passage_catalog)
+    seed = repo.search("Seed")[0].track_id
+    target = repo.search("Embedded")[0].track_id
+    beats = BeatRange(start=0, end=8)
+    manifest = CrossSongManifest(
+        name="cross-work-fixture",
+        works={seed: "001", target: "002"},
+        cases=[CrossSongCase(track_id=seed, work="001", beats=beats, relevance={target: 2})],
+    )
+    assert [
+        hit.track.track_id
+        for hit in repo.retrieve(PassageQuery(track_id=seed, beats=beats), eligible_ids={target})
+    ] == [target]
+    report = evaluate_cross_song(passage_catalog, manifest)
+    assert report["summary"] == {
+        "whole": {"ndcg": 1.0, "recall": 1.0, "hit_rate": 1.0},
+        "passage": {"ndcg": 1.0, "recall": 1.0, "hit_rate": 1.0},
+    }
 
 
 def test_benchmark_via_cli(passage_catalog: Path, tmp_path: Path) -> None:

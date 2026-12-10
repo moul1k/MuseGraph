@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, type SubmitEvent } from 'react';
+import Link from 'next/link';
 import { Activity, AudioLines, Search, Sparkles } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -224,6 +225,9 @@ export default function Home() {
           aria-label="Project links"
           className="flex items-center gap-5 text-sm text-muted-foreground"
         >
+          <Link href="/portfolio/" className="hover:text-primary">
+            Demo &amp; case study
+          </Link>
           <a href="#benchmark" className="hover:text-primary">
             Benchmark
           </a>

@@ -88,6 +88,7 @@ class CatalogRepository:
         harmony_weight: float,
         rhythm_weight: float,
         top_k: int,
+        eligible_ids: set[str] | None = None,
     ) -> list[Recommendation]:
         placeholders = ", ".join("?" for _ in seed_track_ids)
         with self._connect() as connection:
@@ -114,11 +115,14 @@ class CatalogRepository:
                        ) AS harmony,
                        greatest(0, array_cosine_similarity(rhythm_vector, ?::FLOAT[128])) AS rhythm
                 FROM tracks WHERE track_id NOT IN ({placeholders})
+                  AND (? OR list_contains(?::VARCHAR[], track_id))
                 ORDER BY (melody * ? + harmony * ? + rhythm * ?) DESC, track_id LIMIT ?
                 """,
                 [
                     *seed_vectors,
                     *seed_track_ids,
+                    eligible_ids is None,
+                    sorted(eligible_ids or ()),
                     melody_weight,
                     harmony_weight,
                     rhythm_weight,

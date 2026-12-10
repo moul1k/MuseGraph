@@ -31,6 +31,7 @@ class ReplayTurn(BaseModel):
     seed: str | None = None
     beats: BeatRange | None = None
     preserve_state: bool = False
+    retain_exclusion_from: int | None = Field(default=None, ge=1)
 
 
 class Scenario(BaseModel):
@@ -56,6 +57,7 @@ def _check(
     previous: DiscoveryState | None,
     repository: PassageRepository,
     seed_id: str | None,
+    retained_artist: str | None = None,
 ) -> tuple[list[str], bool, bool]:
     state = outcome.state
     query = state.query if state else None
@@ -93,6 +95,11 @@ def _check(
     check(len(hits) >= spec.min_hits, "result count")
 
     excluded: set[str] = set()
+    if spec.retain_exclusion_from is not None:
+        if retained_artist is None:
+            failures.append("missing retained exclusion source")
+        else:
+            excluded.add(retained_artist)
     if spec.retain_exclusions and previous:
         excluded.update(previous.query.excluded_artists)
     if spec.exclude_previous_artist:
@@ -108,9 +115,8 @@ def _check(
         assert track_id is not None
         excluded.add(repository.track(track_id).artist)
         check(bool(state and state.different_artist), "different artist state")
-    constraint = not any(
-        hit.track.artist.lower() in {artist.lower() for artist in excluded} for hit in hits
-    )
+    excluded_normalized = {artist.strip().lower() for artist in excluded}
+    constraint = not any(hit.track.artist.strip().lower() in excluded_normalized for hit in hits)
     if spec.contrast is not None:
         check(bool(query and query.different_harmony == spec.contrast), "harmony contrast state")
         if spec.contrast:
@@ -141,6 +147,7 @@ def evaluate_discovery(
     for mode in modes:
         durations: list[float] = []
         categories: dict[str, list[int]] = {}
+        retention_checks = retention_passes = 0
         turn_passes = scenario_passes = retrievals = retries = violations = tokens = (
             model_errors
         ) = 0
@@ -152,6 +159,7 @@ def evaluate_discovery(
             )
             seed = _seed_id(repository, scenario.seed) if scenario.seed else None
             state = None
+            requested_exclusions: dict[int, str] = {}
             passed = True
             for index, expected in enumerate(scenario.turns):
                 turn = DiscoveryTurn(
@@ -171,7 +179,26 @@ def evaluate_discovery(
                     model_errors += 1
                 elapsed = perf_counter() - start
                 durations.append(elapsed)
-                failures, constraint, _ = _check(expected, outcome, state, repository, seed)
+                if expected.exclude_previous_artist and state:
+                    reference = expected.exclude_previous_artist - 1
+                    if len(state.hits) > reference:
+                        requested_exclusions[index + 1] = state.hits[reference].track.artist
+                failures, constraint, _ = _check(
+                    expected,
+                    outcome,
+                    state,
+                    repository,
+                    seed,
+                    requested_exclusions.get(expected.retain_exclusion_from or 0),
+                )
+                if expected.retain_exclusion_from is not None:
+                    retention_checks += 1
+                    retention_passes += (
+                        constraint
+                        and "artist exclusion state" not in failures
+                        and "missing retained exclusion source" not in failures
+                        and outcome.status == expected.status
+                    )
                 state = outcome.state
                 passed &= not failures
                 turn_passes += not failures
@@ -190,6 +217,7 @@ def evaluate_discovery(
                         "trace": outcome.trace,
                         "hit_count": len(state.hits) if state else 0,
                         "retrieval_calls": outcome.retrieval_calls,
+                        "result_ids": [hit.track.track_id for hit in state.hits] if state else [],
                     }
                 )
             scenario_passes += passed
@@ -212,6 +240,8 @@ def evaluate_discovery(
             "retry_turns": retries,
             "model_tokens": tokens,
             "model_errors": model_errors,
+            "retention_checks": retention_checks,
+            "retention_passes": retention_passes,
             "by_category": categories,
         }
     return {

@@ -76,6 +76,8 @@ POP909 and Lakh Clean tracks using a compact browser index.
 See [passage discovery](docs/passage-discovery.md) for setup and evaluation.
 The [discovery replay](docs/discovery-replay.md) compares the command grammar
 with a local language model and tests multi-turn constraint retention.
+The [portfolio demo](https://moul1k.github.io/MuseGraph/portfolio/) replays a
+recorded search and presents the [held-out results](docs/heldout-evaluation.md).
 The [real-corpus benchmark](docs/real-corpus-evaluation.md) documents the
 POP909 catalog, the Lakh Clean scale sample, and how to reproduce the comparison.
 

@@ -1,0 +1,40 @@
+[
+  {"id":"queen-preserve-exclusion","category":"paraphrase-retention","seed":"A Kind of Magic.2","turns":[
+    {"message":"Find other songs with a similar groove","focus":"rhythm","min_hits":3},
+    {"message":"Exclude the second artist","exclude_previous_artist":2,"min_hits":3},
+    {"message":"Same melody","focus":"melody","retain_exclusion_from":2,"min_hits":3},
+    {"message":"Why result 2?","explain":2,"preserve_state":true,"retain_exclusion_from":2}]},
+  {"id":"cross-facet-melody","category":"paraphrase-retention","seed":"爱的代价","turns":[
+    {"message":"Find a similar tune with different chords","focus":"melody","contrast":true,"min_hits":3},
+    {"message":"Exclude the third artist","exclude_previous_artist":3,"contrast":true,"min_hits":3},
+    {"message":"Match rhythm","focus":"rhythm","contrast":true,"retain_exclusion_from":2,"min_hits":3},
+    {"message":"Explain result 1","explain":1,"preserve_state":true,"contrast":true,"retain_exclusion_from":2}]},
+  {"id":"metallica-switch-focus","category":"paraphrase-retention","seed":"Nothing Else Matters.2","turns":[
+    {"message":"Find that melody from a different artist","focus":"melody","distinct_artist":true,"min_hits":3},
+    {"message":"Same rhythm","focus":"rhythm","distinct_artist":true,"min_hits":3},
+    {"message":"Why result 3?","explain":3,"preserve_state":true,"distinct_artist":true}]},
+  {"id":"air-exclusion-and-reference","category":"direct-retention","seed":"Love Is in the Air","turns":[
+    {"message":"Match rhythm","focus":"rhythm","min_hits":3},
+    {"message":"Exclude the second artist","exclude_previous_artist":2,"min_hits":3},
+    {"message":"Match melody","focus":"melody","retain_exclusion_from":2,"min_hits":3},
+    {"message":"Explain result 1","explain":1,"preserve_state":true,"retain_exclusion_from":2}]},
+  {"id":"elvis-clarification-preserves-state","category":"direct-retention","seed":"(Let Me Be Your) Teddy Bear.2","turns":[
+    {"message":"Match melody","min_hits":3},
+    {"message":"Exclude the first artist","exclude_previous_artist":1,"min_hits":3},
+    {"message":"Why result 20?","status":"clarify","preserve_state":true,"retain_exclusion_from":2},
+    {"message":"Same rhythm","focus":"rhythm","retain_exclusion_from":2,"min_hits":3}]},
+  {"id":"toto-harmony-release","category":"direct-retention","seed":"Africa.4","turns":[
+    {"message":"Same melody but different harmony","contrast":true,"min_hits":2},
+    {"message":"Exclude the second artist","exclude_previous_artist":2,"contrast":true,"min_hits":2},
+    {"message":"Allow similar harmony","contrast":false,"retain_exclusion_from":2,"min_hits":3},
+    {"message":"Why result 1?","explain":1,"preserve_state":true,"contrast":false,"retain_exclusion_from":2}]},
+  {"id":"change-seed-by-reference","category":"direct-retention","seed":"让她降落","turns":[
+    {"message":"Same melody","min_hits":3},
+    {"message":"Exclude the second artist","exclude_previous_artist":2,"min_hits":3},
+    {"message":"More like result 1","pivot":1,"retain_exclusion_from":2,"min_hits":2},
+    {"message":"Why result 1?","explain":1,"preserve_state":true,"retain_exclusion_from":2}]},
+  {"id":"chorus-ambiguity","category":"paraphrase-retention","seed":"让我留在你身边","turns":[
+    {"message":"Search for another tune from a different artist","focus":"melody","distinct_artist":true,"min_hits":3},
+    {"message":"Match rhythm","focus":"rhythm","distinct_artist":true,"min_hits":3},
+    {"message":"Why result 2?","explain":2,"preserve_state":true,"distinct_artist":true}]}
+]

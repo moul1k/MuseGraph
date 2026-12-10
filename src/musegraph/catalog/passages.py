@@ -116,7 +116,11 @@ class PassageRepository(CatalogRepository):
         self.shortlist_size = shortlist_size
 
     def retrieve(
-        self, query: PassageQuery, *, shortlist_size: int | None = None
+        self,
+        query: PassageQuery,
+        *,
+        shortlist_size: int | None = None,
+        eligible_ids: set[str] | None = None,
     ) -> list[PassageHit]:
         with self._connect() as connection:
             if not connection.execute(
@@ -153,6 +157,7 @@ class PassageRepository(CatalogRepository):
                            abs(end_note - first_note - ?) AS length_delta
                     FROM passage_windows w JOIN tracks t USING (track_id)
                     WHERE w.track_id != ? AND NOT list_contains(?::VARCHAR[], lower(t.artist))
+                      AND (? OR list_contains(?::VARCHAR[], w.track_id))
                 ), shortlist AS (
                     SELECT * FROM scored
                     QUALIFY row_number() OVER (
@@ -171,6 +176,8 @@ class PassageRepository(CatalogRepository):
                     end - start,
                     query.track_id,
                     [artist.strip().lower() for artist in query.excluded_artists],
+                    eligible_ids is None,
+                    sorted(eligible_ids or ()),
                     shortlist_size if shortlist_size is not None else self.shortlist_size,
                 ],
             ).fetchall()
